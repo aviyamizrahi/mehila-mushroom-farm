@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <!-- Core metadata -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>המחילה – חוות הפטריות</title>
+  <meta name="description" content="ברוכים הבאים למחילה! מכירים את חלקי הפטרייה, יוצאים לסיור של שלוש תחנות בחוות הפטריות – מהבית או בחווה עצמה – בודקים את הידע ומשתפים יצירות בקיר התגליות.">
+  <meta name="keywords" content="מבנה הפטרייה, תפטיר, קורים, כובע, רגל, נבגים, חוות פטריות, סיור וירטואלי, למידה אינטראקטיבית, המחילה">
+  <meta name="author" content="המחילה – חוות הפטריות">
+  <meta name="theme-color" content="#5A3825">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="המחילה – חוות הפטריות">
+  <meta property="og:description" content="מכירים את חלקי הפטרייה, יוצאים לסיור של שלוש תחנות בחוות הפטריות, בודקים את הידע ומשתפים יצירות בקיר התגליות.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="המחילה – חוות הפטריות">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Rubik (body). Choco (headings) is loaded locally from css/style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+
+  <!-- Bootstrap 5 RTL, then the single custom stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Icon sprite (sticker style: palette fill + chocolate stroke).
+       Icons inside clickable elements never use red (V2 rule). -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none" aria-hidden="true" focusable="false">
+    <symbol id="icon-logo" viewBox="0 0 48 48">
+      <g stroke="#3A2318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 26 C18.5 32 18 37 17.5 42 H30.5 C30 37 29.5 32 29 26 Z" fill="#FBF1DE"/>
+        <path d="M5 27 C5 14 13 6 24 6 C35 6 43 14 43 27 C33 25 15 25 5 27 Z" fill="#7B4A2D"/>
+      </g>
+      <circle cx="16" cy="16" r="3.5" fill="#FFFFFF"/>
+      <circle cx="28" cy="12" r="2.5" fill="#FFFFFF"/>
+      <circle cx="34" cy="20" r="3" fill="#FFFFFF"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 48 48">
+      <g stroke="#3A2318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="13" y="23" width="22" height="19" rx="5" fill="#FBF1DE"/>
+        <path d="M5 25 C5 13 13 6 24 6 C35 6 43 13 43 25 Z" fill="#A88BC4"/>
+        <path d="M20 42 V35 a4 4 0 0 1 8 0 V42" fill="#7B4A2D"/>
+      </g>
+      <circle cx="16" cy="16" r="3" fill="#FFFFFF"/>
+      <circle cx="30" cy="13" r="2.5" fill="#FFFFFF"/>
+    </symbol>
+    <symbol id="icon-explore" viewBox="0 0 48 48">
+      <g stroke="#3A2318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 30 L41 41" stroke-width="6"/>
+        <circle cx="20" cy="20" r="13" fill="#F4C542"/>
+      </g>
+      <circle cx="15.5" cy="15.5" r="3.5" fill="#FFFFFF"/>
+    </symbol>
+    <symbol id="icon-barn" viewBox="0 0 48 48">
+      <g stroke="#3A2318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 22 L24 8 L42 22 V42 H6 Z" fill="#E3A6A0"/>
+        <path d="M17 42 V28 H31 V42" fill="#FBF1DE"/>
+        <path d="M17 28 L31 42 M31 28 L17 42" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="icon-prize" viewBox="0 0 48 48">
+      <path d="M24 4 L29.6 15.6 L42.4 17.4 L33.2 26.4 L35.4 39.2 L24 33.2 L12.6 39.2 L14.8 26.4 L5.6 17.4 L18.4 15.6 Z" fill="#F4C542" stroke="#3A2318" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="20" cy="22" r="2" fill="#3A2318"/>
+      <circle cx="28" cy="22" r="2" fill="#3A2318"/>
+      <path d="M20.5 27 Q24 30 27.5 27" fill="none" stroke="#3A2318" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-learn" viewBox="0 0 48 48">
+      <g stroke="#3A2318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 11 C11 8 18 8 24 12 C30 8 37 8 43 11 V38 C37 35 30 35 24 39 C18 35 11 35 5 38 Z" fill="#5E8C4A"/>
+        <path d="M24 12 V39" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="icon-spores" viewBox="0 0 48 48">
+      <g stroke="#3A2318" stroke-width="3">
+        <circle cx="14" cy="15" r="6" fill="#B8ADA0"/>
+        <circle cx="32" cy="12" r="5" fill="#E3A6A0"/>
+        <circle cx="27" cy="31" r="8" fill="#F4C542"/>
+        <circle cx="11" cy="35" r="4" fill="#A88BC4"/>
+        <circle cx="41" cy="30" r="3.5" fill="#B8ADA0"/>
+      </g>
+    </symbol>
+    <symbol id="icon-nature" viewBox="0 0 48 48">
+      <g stroke="#3A2318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 39 C7 21 19 8 41 7 C41 28 29 41 9 39 Z" fill="#5E8C4A"/>
+        <path d="M9 39 L29 19" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="icon-next" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="19" fill="#F4C542" stroke="#3A2318" stroke-width="3"/>
+      <path d="M27 15 L18 24 L27 33" fill="none" stroke="#3A2318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/>
+      <rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M17 5 L7 12 L17 19 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Skip link -->
+  <a class="skip-link visually-hidden-focusable" href="#main-content">דלג לתוכן המרכזי</a>
+
+  <!-- ===================== Header: navbar + notice + hero ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg site-navbar fixed-top" aria-label="תפריט ניווט ראשי">
+      <div class="container">
+        <a class="navbar-brand brand-logo" href="#hero-intro">
+          <svg class="brand-logo__mark" aria-hidden="true" focusable="false"><use href="#icon-logo"></use></svg>
+          <span>המחילה</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <!-- Text size: regular → medium (150%) → large (200%), WCAG 1.4.4 -->
+          <button type="button" class="text-size-toggle" id="text-size-toggle">
+            <span class="text-size-toggle__letters" aria-hidden="true"><span>א</span><span>א</span><span>א</span></span>
+            <span class="visually-hidden" id="text-size-label">גודל טקסט: רגיל. לחצו להגדלה</span>
+          </button>
+          <p class="visually-hidden" id="text-size-status" aria-live="polite"></p>
+          <!-- Global animation pause control (WCAG 2.2.2) -->
+          <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">
+            <svg class="icon motion-toggle__icon--pause" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
+            <svg class="icon motion-toggle__icon--play" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+            <span>עצירת אנימציות</span>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="תפריט">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav site-nav mx-lg-auto gap-lg-1 py-2 py-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#hero-intro" data-nav-link>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-home"></use></svg>
+                <span>היכרות</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#interactive-section" data-nav-link>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-explore"></use></svg>
+                <span>חלקי הפִּטְרִיָּה</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tour-section" data-nav-link>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-barn"></use></svg>
+                <span>הסיור בחווה</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#quiz-section" data-nav-link>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-prize"></use></svg>
+                <span>חידון סיכום</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#discovery-wall" data-nav-link>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-nature"></use></svg>
+                <span>קיר התגליות</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Notice (V2 section 8): top of the page, before any other content.
+         Shown by main.js outside the LMS, or in LMS review / browse mode. -->
+    <div class="site-notice" id="site-notice" hidden>
+      <div class="container">
+        <div class="notice" role="status">
+          <span class="notice__icon" aria-hidden="true">!</span>
+          <div>
+            <p class="notice__title">חשוב לדעת!</p>
+            <p class="notice__text" id="notice-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero: soil sand + gills texture -->
+    <section id="hero-intro" class="hero section section--sand section--textured texture-gills" aria-labelledby="hero-title" tabindex="-1">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-6 hero__text">
+            <h1 id="hero-title">ברוכים הבאים למחילה!</h1>
+            <p>היום נלמד על חלקי הפִּטְרִיָּה ונצא לסיור בחוות הפטריות. פִּטְרִיָּה היא לא צמח ולא בעל חיים – היא שייכת לממלכה נפרדת משלה בטבע. מה שאנחנו רואים מבצבץ ביער אחרי הגשם הוא רק החלק הקטן והזמני שלה, ממש כמו שתפוח הוא רק הפרי של העץ כולו.</p>
+            <a href="#interactive-section" class="btn btn-candy hero__cta">
+              <span>יאללה למחילה!</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-next"></use></svg>
+            </a>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="hero__art">
+              <!-- Animated hero illustration: Petri sprouting from damp forest soil -->
+              <svg viewBox="0 0 400 360" role="img" aria-labelledby="hero-art-title" focusable="false">
+                <title id="hero-art-title">איור: פטרי – פִּטְרִיָּה אדומה עם נקודות לבנות וחיוך – מבצבצת וצומחת מתוך אדמת יער לחה, ולידה פִּטְרִיָּה צהובה קטנה</title>
+                <path class="hero__blob" d="M60 180 C40 90 130 28 220 38 C320 50 382 130 362 220 C342 300 250 342 170 332 C90 322 75 262 60 180 Z"/>
+                <!-- Soil mound -->
+                <ellipse cx="200" cy="322" rx="172" ry="32" fill="#7B4A2D"/>
+                <ellipse cx="200" cy="312" rx="160" ry="22" fill="#5A3825"/>
+                <path d="M52 312 C90 300 140 304 200 300 C260 296 310 302 348 312" fill="none" stroke="#5E8C4A" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="200" cy="306" rx="62" ry="8" fill="#7B4A2D" opacity="0.2"/>
+                <!-- Fallen leaves -->
+                <ellipse cx="96" cy="316" rx="16" ry="6" fill="#F4C542" transform="rotate(-18 96 316)"/>
+                <ellipse cx="128" cy="324" rx="12" ry="5" fill="#E3A6A0" transform="rotate(14 128 324)"/>
+                <ellipse cx="262" cy="324" rx="14" ry="5" fill="#F4C542" transform="rotate(10 262 324)"/>
+                <!-- Grass tufts -->
+                <path d="M70 306 l-6 -18 M76 306 l2 -20 M82 306 l8 -16 M330 306 l-6 -16 M336 306 l2 -20 M342 306 l8 -14" stroke="#3E6B3A" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- Petri -->
+                <g class="hero-mushroom">
+                  <path d="M180 208 C176 250 172 285 169 306 C185 313 215 313 231 306 C228 285 224 250 220 208 Z" fill="#FBF1DE"/>
+                  <path d="M208 208 C212 250 216 285 218 310 C224 309 228 308 231 306 C228 285 224 250 220 208 Z" fill="#EAD9BC"/>
+                  <ellipse cx="200" cy="205" rx="92" ry="14" fill="#F3D9B8"/>
+                  <path d="M108 206 C108 134 150 94 200 94 C250 94 292 134 292 206 C260 198 140 198 108 206 Z" fill="#D7392B"/>
+                  <path d="M268 132 C284 152 292 178 292 206 C282 203 272 201 262 200 C270 178 272 155 268 132 Z" fill="#A82A1F"/>
+                  <path d="M135 140 C145 122 160 110 178 104" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+                  <circle cx="160" cy="146" r="13" fill="#FFFFFF"/>
+                  <circle cx="214" cy="120" r="10" fill="#FFFFFF"/>
+                  <circle cx="250" cy="160" r="14" fill="#FFFFFF"/>
+                  <circle cx="128" cy="184" r="8" fill="#FFFFFF"/>
+                  <circle cx="200" cy="176" r="9" fill="#FFFFFF"/>
+                  <circle cx="190" cy="248" r="5" fill="#3A2318"/>
+                  <circle cx="210" cy="248" r="5" fill="#3A2318"/>
+                  <path d="M191 262 Q200 271 209 262" fill="none" stroke="#3A2318" stroke-width="3.5" stroke-linecap="round"/>
+                  <ellipse cx="181" cy="259" rx="6" ry="4" fill="#E3A6A0"/>
+                  <ellipse cx="219" cy="259" rx="6" ry="4" fill="#E3A6A0"/>
+                </g>
+
+                <!-- Small golden sprout -->
+                <g class="hero-sprout">
+                  <path d="M297 282 C296 292 295 300 294 308 C301 311 311 311 318 308 C317 300 316 292 315 282 Z" fill="#FBF1DE"/>
+                  <path d="M276 284 C276 260 290 248 306 248 C322 248 336 260 336 284 C322 280 290 280 276 284 Z" fill="#F4C542"/>
+                  <circle cx="294" cy="264" r="4" fill="#FFFFFF"/>
+                  <circle cx="316" cy="260" r="3" fill="#FFFFFF"/>
+                  <circle cx="302" cy="294" r="2" fill="#3A2318"/>
+                  <circle cx="310" cy="294" r="2" fill="#3A2318"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- ===================== Main content ===================== -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- Section 2: Interactive mushroom explorer (lilac mist + cap dots) -->
+    <section id="interactive-section" class="section section--lilac section--textured texture-cap-dots" aria-labelledby="interactive-title" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="interactive-title">בואו נכיר את חלקי הפִּטְרִיָּה</h2>
+          <p class="section-lead">לחצו על הנקודות לפי הסדר, מ-1 עד 4. כל נקודה מאירה חלק אחר של הפִּטְרִיָּה, ואחרי שקוראים עליה – נפתחת הנקודה הבאה.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Illustration first in DOM: right column on lg+, top on small screens -->
+          <div class="col-12 col-lg-6">
+            <figure class="explorer-figure">
+              <div class="explorer-stage" id="explorer-stage">
+                <svg id="explorer-svg" viewBox="0 0 400 440" role="img" aria-labelledby="explorer-svg-title" focusable="false">
+                  <title id="explorer-svg-title">איור חתך של פִּטְרִיָּה בתוך מצע גידול. כל החלקים עדיין מוחשכים.</title>
+
+                  <!-- Background details -->
+                  <circle cx="340" cy="56" r="26" fill="#FDF0C7"/>
+                  <ellipse cx="80" cy="60" rx="34" ry="12" fill="#FFFFFF"/>
+                  <ellipse cx="104" cy="52" rx="22" ry="12" fill="#FFFFFF"/>
+
+                  <!-- Substrate (always visible) -->
+                  <g id="layer-substrate">
+                    <path d="M0 312 C60 300 120 318 200 310 C280 302 340 318 400 308 V440 H0 Z" fill="#5A3825"/>
+                    <path d="M0 312 C60 300 120 318 200 310 C280 302 340 318 400 308 V326 C340 336 280 320 200 328 C120 336 60 320 0 330 Z" fill="#7B4A2D"/>
+                    <ellipse cx="200" cy="316" rx="52" ry="8" fill="#3A2318" opacity="0.25"/>
+                    <ellipse cx="62" cy="306" rx="18" ry="6" fill="#F4C542" transform="rotate(-14 62 306)"/>
+                    <ellipse cx="318" cy="308" rx="16" ry="6" fill="#5E8C4A" transform="rotate(12 318 308)"/>
+                    <ellipse cx="128" cy="312" rx="12" ry="4" fill="#E3A6A0" transform="rotate(8 128 312)"/>
+                    <ellipse cx="60" cy="410" rx="9" ry="6" fill="#3F2618"/>
+                    <ellipse cx="300" cy="420" rx="12" ry="7" fill="#3F2618"/>
+                    <ellipse cx="170" cy="400" rx="7" ry="5" fill="#3F2618"/>
+                    <ellipse cx="350" cy="350" rx="8" ry="5" fill="#3F2618"/>
+                  </g>
+
+                  <!-- Part 1: mycelium -->
+                  <g id="layer-mycelium" class="mushroom-layer" fill="none" stroke="#FFF3DC" stroke-linecap="round">
+                    <g stroke-width="3.5">
+                      <path d="M200 318 C190 340 160 350 130 360 C100 370 80 380 46 378"/>
+                      <path d="M130 360 C120 380 110 400 88 424"/>
+                      <path d="M200 318 C205 345 230 360 270 365 C300 370 330 380 362 372"/>
+                      <path d="M270 365 C280 385 300 400 322 428"/>
+                      <path d="M200 318 C198 350 196 382 202 428"/>
+                      <path d="M100 368 C90 358 70 350 38 350"/>
+                      <path d="M232 360 C242 390 252 406 240 432"/>
+                      <path d="M330 378 C345 394 360 404 386 410"/>
+                    </g>
+                    <g stroke-width="2">
+                      <path d="M160 352 C152 368 142 380 122 392"/>
+                      <path d="M70 378 C60 392 50 400 26 404"/>
+                      <path d="M198 384 C180 392 168 404 150 426"/>
+                      <path d="M198 392 C214 400 226 412 262 420"/>
+                      <path d="M300 370 C306 356 322 346 352 340"/>
+                      <path d="M110 386 C96 396 92 410 98 430"/>
+                    </g>
+                    <g fill="#FFF3DC" stroke="none">
+                      <circle cx="130" cy="360" r="4"/>
+                      <circle cx="270" cy="365" r="4"/>
+                      <circle cx="200" cy="318" r="5"/>
+                      <circle cx="198" cy="388" r="3.5"/>
+                    </g>
+                  </g>
+
+                  <!-- Part 2: stem (with Petri's face) -->
+                  <g id="layer-stem" class="mushroom-layer">
+                    <path d="M176 205 C172 250 168 290 164 318 C180 324 220 324 236 318 C232 290 228 250 224 205 Z" fill="#FBF1DE"/>
+                    <path d="M212 205 C216 250 220 290 222 321 C228 321 232 320 236 318 C232 290 228 250 224 205 Z" fill="#EAD9BC"/>
+                    <circle cx="189" cy="246" r="5" fill="#3A2318"/>
+                    <circle cx="211" cy="246" r="5" fill="#3A2318"/>
+                    <path d="M191 260 Q200 269 209 260" fill="none" stroke="#3A2318" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="181" cy="257" rx="6" ry="4" fill="#E3A6A0"/>
+                    <ellipse cx="219" cy="257" rx="6" ry="4" fill="#E3A6A0"/>
+                  </g>
+
+                  <!-- Part 4a: gills under the cap -->
+                  <g id="layer-gills" class="mushroom-layer">
+                    <ellipse cx="200" cy="203" rx="122" ry="18" fill="#F3D9B8"/>
+                    <g stroke="#C9A27A" stroke-width="2" stroke-linecap="round">
+                      <path d="M96 205 L170 214"/>
+                      <path d="M116 210 L178 216"/>
+                      <path d="M140 214 L186 218"/>
+                      <path d="M304 205 L230 214"/>
+                      <path d="M284 210 L222 216"/>
+                      <path d="M260 214 L214 218"/>
+                    </g>
+                  </g>
+
+                  <!-- Part 3: cap -->
+                  <g id="layer-cap" class="mushroom-layer">
+                    <path d="M70 202 C70 112 130 58 200 58 C270 58 330 112 330 202 C290 193 110 193 70 202 Z" fill="#D7392B"/>
+                    <path d="M300 118 C320 144 330 172 330 202 C318 199 305 197 292 196 C302 170 304 144 300 118 Z" fill="#A82A1F"/>
+                    <path d="M108 120 C122 96 144 80 168 72" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+                    <circle cx="152" cy="118" r="14" fill="#FFFFFF"/>
+                    <circle cx="216" cy="86" r="11" fill="#FFFFFF"/>
+                    <circle cx="262" cy="128" r="16" fill="#FFFFFF"/>
+                    <circle cx="108" cy="164" r="10" fill="#FFFFFF"/>
+                    <circle cx="196" cy="152" r="12" fill="#FFFFFF"/>
+                    <circle cx="292" cy="174" r="8" fill="#FFFFFF"/>
+                  </g>
+
+                  <!-- Part 4b: floating spores -->
+                  <g id="layer-spores" class="mushroom-layer" fill="#F4C542" stroke="#7B4A2D" stroke-width="1">
+                    <circle class="spore" cx="110" cy="226" r="3.5"/>
+                    <circle class="spore" cx="132" cy="244" r="3"/>
+                    <circle class="spore" cx="152" cy="228" r="2.5"/>
+                    <circle class="spore" cx="252" cy="230" r="3"/>
+                    <circle class="spore" cx="272" cy="246" r="3.5"/>
+                    <circle class="spore" cx="294" cy="226" r="2.5"/>
+                    <circle class="spore" cx="140" cy="266" r="3"/>
+                    <circle class="spore" cx="264" cy="270" r="2.5"/>
+                    <circle class="spore" cx="310" cy="244" r="3"/>
+                    <circle class="spore" cx="94" cy="250" r="2.5"/>
+                  </g>
+                </svg>
+
+                <!-- Hotspots (in reading order 1–4) -->
+                <button type="button" class="hotspot hotspot--1" data-part-index="0" aria-controls="part-card" aria-expanded="false" aria-label="1: לחצו כדי להאיר חלק נסתר">1</button>
+                <button type="button" class="hotspot hotspot--2" data-part-index="1" aria-controls="part-card" aria-expanded="false" aria-label="2: נעולה – קודם קוראים את נקודה 1" disabled>2</button>
+                <button type="button" class="hotspot hotspot--3" data-part-index="2" aria-controls="part-card" aria-expanded="false" aria-label="3: נעולה – קודם קוראים את נקודה 2" disabled>3</button>
+                <button type="button" class="hotspot hotspot--4" data-part-index="3" aria-controls="part-card" aria-expanded="false" aria-label="4: נעולה – קודם קוראים את נקודה 3" disabled>4</button>
+              </div>
+              <figcaption class="visually-hidden">הנקודות נפתחות לפי הסדר. אפשר להאיר את החלקים גם בכפתורים 1–4 שבכרטיסייה.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Info card -->
+          <div class="col-12 col-lg-6">
+            <article class="card part-card" id="part-card" aria-labelledby="part-card-title">
+              <div class="card-body">
+                <div class="part-progress">
+                  <p class="part-progress__text" id="reveal-count">נחשפו <span id="reveal-count-number">0</span> מתוך 4 חלקים</p>
+                  <div class="progress" id="reveal-progress" data-value="0" role="progressbar" aria-labelledby="reveal-count" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+                    <div class="progress-bar"></div>
+                  </div>
+                </div>
+
+                <div class="part-card__content">
+                  <p class="part-card__eyebrow text-caption" id="part-card-eyebrow">מתחילים בנקודה 1</p>
+                  <h3 class="part-card__title" id="part-card-title" tabindex="-1" data-focus-target>הפִּטְרִיָּה מחכה לכם בחושך</h3>
+                  <div id="part-card-body">
+                    <p>לחצו על נקודה 1 כדי להאיר את החלק הראשון. אחרי כל חלק תיפתח הנקודה הבאה, החלקים שתאירו יישארו מוארים, ובסוף תראו את כל הפִּטְרִיָּה – מעל האדמה ומתחתיה.</p>
+                  </div>
+                </div>
+
+                <p class="part-card__summary" id="explorer-summary" hidden>כל הכבוד! עכשיו אתם מכירים את כל הפִּטְרִיָּה – מהתַּפְטִיר שמתחת לאדמה, דרך הרֶגֶל והכּוֹבַע, ועד הנְבָגִים שעפים ברוח ומתחילים פִּטְרִיָּה חדשה.</p>
+
+                <div class="part-nav">
+                  <div class="part-nav__steps" role="group" aria-label="מעבר מהיר בין החלקים">
+                    <button type="button" class="part-step" data-part-index="0" aria-pressed="false" aria-label="1: חלק ראשון">1</button>
+                    <button type="button" class="part-step" data-part-index="1" aria-pressed="false" aria-label="2: נעול – קודם קוראים את נקודה 1" disabled>2</button>
+                    <button type="button" class="part-step" data-part-index="2" aria-pressed="false" aria-label="3: נעול – קודם קוראים את נקודה 2" disabled>3</button>
+                    <button type="button" class="part-step" data-part-index="3" aria-pressed="false" aria-label="4: נעול – קודם קוראים את נקודה 3" disabled>4</button>
+                  </div>
+                  <a href="#tour-section" class="btn btn-candy btn-candy--game part-nav__next" id="go-to-tour" hidden>
+                    <span>יוצאים לסיור!</span>
+                  </a>
+                </div>
+
+                <p class="visually-hidden" id="explorer-status" aria-live="polite"></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The farm tour (stem cream + mycelium). Mode choice, then 3 stations. -->
+    <section id="tour-section" class="section section--cream section--textured texture-mycelium" aria-labelledby="tour-title" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="tour-title">הסיור בחווה: איך פִּטְרִיָּה גדלה?</h2>
+          <p class="section-lead">שלוש תחנות – מהשקית החשוכה שבה הכול מתחיל, דרך חממת הערפול ועד הקטיף. בחרו איך אתם מטיילים היום: סיור וירטואלי מהבית, או מלווה לסיור בחווה עצמה.</p>
+        </div>
+
+        <!-- Learning route: two buttons -->
+        <div class="mode-choice" id="mode-choice" tabindex="-1" data-focus-target>
+          <h3 class="mode-choice__title" id="mode-choice-title">איפה אתם לומדים היום?</h3>
+
+          <div class="mode-choice__options" role="group" aria-labelledby="mode-choice-title">
+            <button type="button" class="mode-button" data-mode="home" aria-pressed="false" aria-controls="tour-content">
+              <svg class="mode-button__icon" aria-hidden="true" focusable="false"><use href="#icon-home"></use></svg>
+              <span class="mode-button__text">
+                <span class="mode-button__title">לומדים מהבית</span>
+                <span class="mode-button__desc">סיור וירטואלי: מאירים, מגלים וקוטפים על המסך</span>
+              </span>
+              <span class="mode-button__check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="mode-button" data-mode="farm" aria-pressed="false" aria-controls="tour-content">
+              <svg class="mode-button__icon" aria-hidden="true" focusable="false"><use href="#icon-barn"></use></svg>
+              <span class="mode-button__text">
+                <span class="mode-button__title">מבקרים בחווה</span>
+                <span class="mode-button__desc">מלווה לסיור: הנחיות לכל תחנה שאתם עומדים בה</span>
+              </span>
+              <span class="mode-button__check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+
+          <p class="mode-choice__lock" id="mode-lock" hidden>
+            <span aria-hidden="true">🔒</span>
+            <span>המסלול נשמר במערכת הלמידה אחרי הבדיקה הראשונה בחידון, ולכן אי אפשר להחליף אותו.</span>
+          </p>
+          <p class="mode-prompt" id="mode-prompt">בחרו מסלול כדי לפתוח את שלוש התחנות.</p>
+        </div>
+
+        <p class="visually-hidden" id="tour-status" aria-live="polite"></p>
+
+        <div id="tour-content" hidden>
+          <!-- Progress for the current route: sticky, on the left from 992px (main.js fills the list) -->
+          <aside class="tour-progress" aria-labelledby="tour-progress-text">
+            <p class="tour-progress__text" id="tour-progress-text">השלמתם <span id="tour-progress-count">0</span> מתוך 3 תחנות</p>
+            <div class="progress" id="tour-progress" data-max="3" data-value="0" role="progressbar" aria-labelledby="tour-progress-text" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+              <div class="progress-bar"></div>
+            </div>
+            <ol class="tour-progress__list" id="tour-progress-list"></ol>
+          </aside>
+
+          <!-- ================= Route: virtual tour from home ================= -->
+          <div id="tour-home" data-mode-panel="home" hidden>
+
+            <!-- Home · Station 1 -->
+            <article class="station" id="home-station-1" aria-labelledby="home-s1-title">
+              <p class="station__number" data-station-badge="home-0" data-done="false">תחנה 1 מתוך 3</p>
+              <h3 class="station__title" id="home-s1-title">תחנה 1: חדר הדגירה החשוך – איפה הפִּטְרִיָּה מתחילה?</h3>
+              <div class="station__intro">
+                <p>לפני שפִּטְרִיָּה מציצה מעל האדמה, היא גדלה בסתר בתוך המזון שלה. בחווה מכינים לה "ארוחה" מיוחדת בתוך שקיות שקופות מלאות בקש ובשבבי עץ לחים – זהו מצע הגידול. לתוך השקית מכניסים נְבָגִים (ה"זרעים" של הפִּטְרִיָּה), וסוגרים אותה בחדר חמים וחשוך שמדמה את האדמה שמתחת ליער.</p>
+                <p>למה חשוך וחמים? כי בניגוד לצמחים, פִּטְרִיָּה לא צריכה שמש – היא צריכה חום ולחות כדי להתעורר. במשך כשלושה שבועות, חוטים לבנים ודקיקים הנקראים קורים גדלים, מתפצלים וטווים יחד רשת צפופה שנקראת תַּפְטִיר – הגוף האמיתי של הפִּטְרִיָּה.</p>
+              </div>
+
+              <div class="sim">
+                <figure class="sim__stage lens-stage" id="s1-stage">
+                  <svg id="s1-svg" viewBox="0 0 480 320" role="img" aria-labelledby="s1-svg-title" focusable="false">
+                    <title id="s1-svg-title">איור: חדר דגירה חשוך. על מדף עץ עומדות שתי שקיות מצע שקופות – שקית א' צעירה ושקית ב' בוגרת – ולידן מד חום. עדשת פנס עם זכוכית מגדלת מחכה שתאירו איתה על השקיות.</title>
+                    <defs>
+                      <filter id="s1-soft" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="7"/>
+                      </filter>
+                      <radialGradient id="s1-beam" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FDF0C7" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#FDF0C7" stop-opacity="0"/>
+                      </radialGradient>
+                      <mask id="s1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="320">
+                        <rect width="480" height="320" fill="#FFFFFF"/>
+                        <circle id="s1-mask-hole" cx="240" cy="150" r="60" fill="#000000" filter="url(#s1-soft)"/>
+                      </mask>
+                      <clipPath id="s1-lens-clip">
+                        <circle id="s1-clip-circle" cx="240" cy="150" r="52"/>
+                      </clipPath>
+                    </defs>
+
+                    <!-- The lit scene (what the flashlight reveals) -->
+                    <g id="s1-scene">
+                      <rect width="480" height="320" fill="#4A3020"/>
+                      <path d="M0 270 H480 V320 H0 Z" fill="#3A2318"/>
+                      <!-- Shelf -->
+                      <rect x="40" y="232" width="380" height="16" rx="6" fill="#7B4A2D"/>
+                      <path d="M70 248 V286 M390 248 V286" stroke="#5A3825" stroke-width="10" stroke-linecap="round"/>
+                      <!-- Bag A: young, golden-brown straw, a few white threads -->
+                      <g id="s1-bag-young" transform="translate(188 0)">
+                        <path d="M78 96 C76 150 74 196 76 232 H196 C198 196 196 150 194 96 Z" fill="#C9971C"/>
+                        <g stroke="#8A5A1E" stroke-width="3" stroke-linecap="round">
+                          <path d="M90 120 L118 132 M132 110 L160 128 M100 160 L134 150 M150 170 L182 156 M88 200 L120 190 M140 210 L176 196 M170 120 L184 140 M96 140 L104 176"/>
+                        </g>
+                        <g stroke="#F4C542" stroke-width="2.5" stroke-linecap="round">
+                          <path d="M110 112 L130 118 M160 150 L176 166 M92 184 L112 172 M150 196 L168 214"/>
+                        </g>
+                        <g fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round">
+                          <path d="M120 164 C126 172 132 176 142 178"/>
+                          <path d="M140 140 C146 148 148 156 146 166"/>
+                          <path d="M106 206 C112 212 118 214 126 214"/>
+                        </g>
+                        <path d="M78 96 C100 86 172 86 194 96" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3"/>
+                        <path d="M84 104 V224" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+                      </g>
+                      <!-- Bag B: mature, wrapped in a dense glowing white net -->
+                      <g id="s1-bag-mature" transform="translate(-188 0)">
+                        <path d="M266 96 C264 150 262 196 264 232 H384 C386 196 384 150 382 96 Z" fill="#EDE6D8"/>
+                        <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+                          <path d="M272 110 C300 124 330 104 376 120"/>
+                          <path d="M270 136 C296 150 336 128 378 146"/>
+                          <path d="M270 162 C302 176 340 152 378 172"/>
+                          <path d="M270 188 C300 202 336 180 378 198"/>
+                          <path d="M270 214 C302 226 340 206 378 222"/>
+                          <path d="M290 100 C284 140 300 180 288 230"/>
+                          <path d="M324 100 C334 140 314 186 326 230"/>
+                          <path d="M356 100 C348 146 366 188 356 230"/>
+                          <path d="M276 124 L300 150 L284 176 L310 206 M346 112 L330 140 L360 160 L338 196 L364 222"/>
+                        </g>
+                        <path d="M266 96 C288 86 360 86 382 96" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3"/>
+                        <path d="M272 104 V224" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+                      </g>
+                    </g>
+
+                    <!-- Darkness with a soft hole where the flashlight shines -->
+                    <rect width="480" height="320" fill="#120A06" opacity="0.86" mask="url(#s1-mask)"/>
+
+                    <!-- Warm beam + magnified view inside the lens -->
+                    <circle id="s1-beam-circle" cx="240" cy="150" r="70" fill="url(#s1-beam)"/>
+                    <g clip-path="url(#s1-lens-clip)">
+                      <use id="s1-zoom" href="#s1-scene" transform="translate(240 150) scale(1.7) translate(-240 -150)"/>
+                    </g>
+
+                    <!-- Bag labels (readable in the dark) -->
+                    <g class="svg-label" font-size="15" text-anchor="middle">
+                      <rect x="76" y="58" width="120" height="30" rx="10" fill="#FBF1DE"/>
+                      <text x="136" y="78" fill="#3A2318">שקית ב' · יום 18</text>
+                      <rect x="264" y="58" width="120" height="30" rx="10" fill="#FBF1DE"/>
+                      <text x="324" y="78" fill="#3A2318">שקית א' · יום 2</text>
+                    </g>
+
+                    <!-- Digital thermometer at the side of the shelf -->
+                    <g>
+                      <rect x="410" y="132" width="62" height="92" rx="12" fill="#3A2318" stroke="#B8ADA0" stroke-width="2"/>
+                      <rect x="418" y="144" width="46" height="30" rx="6" fill="#120A06"/>
+                      <text id="s1-temp-svg" class="svg-thermo-text" direction="ltr" x="441" y="165" font-size="15" fill="#F4C542" text-anchor="middle">--°C</text>
+                      <circle cx="441" cy="200" r="11" fill="#E3A6A0"/>
+                      <rect x="438" y="178" width="6" height="22" rx="3" fill="#E3A6A0"/>
+                    </g>
+
+                    <!-- Flashlight + magnifying lens -->
+                    <g id="s1-lens" transform="translate(240 150)">
+                      <path d="M38 38 L74 74" stroke="#3A2318" stroke-width="16" stroke-linecap="round"/>
+                      <path d="M38 38 L74 74" stroke="#F4C542" stroke-width="10" stroke-linecap="round"/>
+                      <circle r="54" fill="none" stroke="#B8ADA0" stroke-width="8"/>
+                      <circle r="54" fill="none" stroke="#3A2318" stroke-width="2"/>
+                      <path d="M-30 -34 C-20 -42 -8 -46 4 -46" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                    </g>
+                  </svg>
+                  <div class="lens-handle" id="s1-lens-handle" aria-hidden="true"></div>
+                  <figcaption class="visually-hidden">אפשר לגרור את עדשת הפנס בעכבר או באצבע, או להשתמש בכפתורי ההארה שליד האיור.</figcaption>
+                </figure>
+
+                <div class="sim__panel">
+                  <p class="sim__hint" id="s1-hint">גררו את עדשת הפנס אל אחת השקיות, או לחצו על כפתור:</p>
+                  <div class="sim__actions" role="group" aria-labelledby="s1-hint">
+                    <button type="button" class="btn btn-candy btn-candy--secondary btn-candy--sm" data-light-bag="young" aria-pressed="false">האירו על השקית הצעירה</button>
+                    <button type="button" class="btn btn-candy btn-candy--secondary btn-candy--sm" data-light-bag="mature" aria-pressed="false">האירו על השקית הבוגרת</button>
+                  </div>
+                  <p class="thermo"><span>מד החום:</span> <span class="thermo__value" id="s1-thermo" dir="ltr">--°C</span></p>
+                  <div class="bubble" id="s1-bubble">
+                    <div class="bubble__body"><p id="s1-bubble-text">ששש… כאן חשוך וחמים. האירו על שקית כדי לגלות מה מסתתר בתוכה!</p></div>
+                  </div>
+                  <div class="done-alert" id="home-done-0" tabindex="-1" hidden>
+                    <span class="done-alert__check" aria-hidden="true">✓</span>
+                    <p>האַרתם את שתי השקיות וגיליתם איך התַּפְטִיר גדל! סיימתם את תחנה 1.</p>
+                  </div>
+                  <p class="visually-hidden" id="s1-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Home · Station 2 -->
+            <article class="station" id="home-station-2" aria-labelledby="home-s2-title">
+              <p class="station__number" data-station-badge="home-1" data-done="false">תחנה 2 מתוך 3</p>
+              <h3 class="station__title" id="home-s2-title">תחנה 2: חממת הערפול – אחרי הגשם</h3>
+              <div class="station__intro">
+                <p>אחרי כשלושה שבועות בחושך, התַּפְטִיר הלבן כבר מילא את כל השקית וצבר המון מזון ואנרגיה. עכשיו הגיע הזמן שלו להתרבות ולהפיץ דור חדש!</p>
+                <p>בטבע, הפִּטְרִיָּה מחכה לימי סתיו קרירים ולחים אחרי הגשם. בחווה מדמים בדיוק את הרגע הזה: מעבירים את השקיות הלבנות לחדר קריר ולח עם מתזי ערפל עדינים, ומחוררים פתחים קטנים בשקית.</p>
+                <p>למה זה גורם לפִּטְרִיָּה לצמוח? השילוב של אוויר צח, קרירות ולחות מאותת לתַּפְטִיר שהתנאים בחוץ מושלמים להפצת הדור הבא. תוך ימים ספורים קורי התַּפְטִיר מתלכדים ודוחפים החוצה את גוף הפרי – הפִּטְרִיָּה שאנחנו מכירים, שבנויה מרֶגֶל שמרימה אותה אל הרוח, כּוֹבַע שמגן כמו מטרייה, ומתחתיו שורות צפופות של דפים שבהם נוצרים מיליוני נְבָגִים זעירים (מעין "זרעים" מיקרוסקופיים).</p>
+              </div>
+
+              <div class="sim">
+                <figure class="sim__stage" id="s2-stage">
+                  <svg id="s2-svg" viewBox="0 0 480 340" role="img" aria-labelledby="s2-svg-title" focusable="false">
+                    <title id="s2-svg-title">איור: חממת ערפול קרירה עם טיפות ערפל באוויר. מתוך שקית תַּפְטִיר לבנה פורץ אשכול פטריות בוגרות, ומתחת לכּוֹבַע הגדול מונח דף נייר כהה.</title>
+                    <defs>
+                      <clipPath id="s2-zoom-clip"><circle cx="96" cy="86" r="66"/></clipPath>
+                      <radialGradient id="s2-glow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FDF0C7"/>
+                        <stop offset="100%" stop-color="#F4C542" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <!-- Greenhouse -->
+                    <rect width="480" height="340" fill="#E9EEDD"/>
+                    <g fill="none" stroke="#A9BC8F" stroke-width="3">
+                      <path d="M0 120 C120 20 360 20 480 120"/>
+                      <path d="M120 54 V300 M240 30 V300 M360 54 V300"/>
+                    </g>
+                    <!-- Mist sprayer -->
+                    <path d="M240 0 V22" stroke="#7B4A2D" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="240" cy="26" r="7" fill="#7B4A2D"/>
+                    <!-- Mist drops -->
+                    <g fill="#FFFFFF">
+                      <circle class="mist-drop" cx="212" cy="48" r="5"/>
+                      <circle class="mist-drop" cx="262" cy="52" r="4"/>
+                      <circle class="mist-drop" cx="190" cy="80" r="3.5"/>
+                      <circle class="mist-drop" cx="290" cy="76" r="5"/>
+                      <circle class="mist-drop" cx="234" cy="70" r="3"/>
+                      <circle class="mist-drop" cx="330" cy="40" r="4"/>
+                      <circle class="mist-drop" cx="160" cy="44" r="4"/>
+                      <circle class="mist-drop" cx="400" cy="70" r="5"/>
+                      <circle class="mist-drop" cx="40" cy="150" r="4"/>
+                      <circle class="mist-drop" cx="440" cy="140" r="3.5"/>
+                    </g>
+                    <!-- Table -->
+                    <rect x="0" y="298" width="480" height="42" fill="#7B4A2D"/>
+                    <rect x="0" y="298" width="480" height="8" fill="#5A3825"/>
+                    <!-- White mycelium bag -->
+                    <path d="M34 168 C32 220 32 262 34 298 H170 C172 262 172 220 170 168 Z" fill="#FBF6EC"/>
+                    <g fill="none" stroke="#E6DCC8" stroke-width="2" stroke-linecap="round">
+                      <path d="M44 190 C70 200 110 182 160 196 M42 226 C78 238 120 216 162 232 M44 264 C80 274 118 254 160 268"/>
+                    </g>
+                    <ellipse cx="70" cy="214" rx="7" ry="5" fill="#C9B79C"/>
+                    <!-- Small mushrooms from the bag top -->
+                    <g>
+                      <path d="M80 168 C80 150 82 140 86 130" stroke="#FBF1DE" stroke-width="10" stroke-linecap="round" fill="none"/>
+                      <path d="M62 134 C62 116 74 106 88 106 C102 106 112 116 112 134 C98 130 76 130 62 134 Z" fill="#A88BC4"/>
+                      <path d="M120 168 C122 156 124 150 128 144" stroke="#FBF1DE" stroke-width="8" stroke-linecap="round" fill="none"/>
+                      <path d="M112 148 C112 136 120 128 130 128 C140 128 148 136 148 148 C138 146 122 146 112 148 Z" fill="#A88BC4"/>
+                    </g>
+                    <!-- Dark paper on a little box, under the big cap -->
+                    <rect x="258" y="262" width="96" height="36" rx="4" fill="#C9971C"/>
+                    <path d="M226 262 L384 262 L366 244 L242 244 Z" fill="#2B1C14"/>
+                    <!-- Spore print (after tapping) -->
+                    <!-- Spore print (after tapping): fine light dust, not gill lines -->
+                    <g class="sim-print" fill="#F1E4CC">
+                      <circle cx="299.6" cy="255.3" r="1.3"/><circle cx="261.1" cy="251.9" r="0.9"/><circle cx="302.3" cy="256.6" r="1.3"/><circle cx="299.6" cy="256.5" r="1.1"/><circle cx="297.9" cy="257.0" r="1.1"/><circle cx="274.4" cy="253.5" r="0.9"/><circle cx="314.9" cy="248.8" r="0.9"/><circle cx="308.5" cy="251.3" r="0.9"/><circle cx="259.2" cy="251.7" r="1.1"/><circle cx="297.7" cy="249.1" r="1.3"/><circle cx="282.5" cy="246.1" r="0.9"/><circle cx="276.0" cy="252.6" r="0.9"/><circle cx="294.0" cy="249.3" r="0.9"/><circle cx="309.7" cy="247.9" r="1.1"/><circle cx="315.1" cy="251.4" r="1.1"/><circle cx="299.5" cy="243.0" r="1.1"/><circle cx="282.2" cy="246.5" r="1.3"/><circle cx="308.2" cy="256.6" r="1.1"/><circle cx="307.1" cy="243.7" r="1.3"/><circle cx="299.5" cy="248.0" r="0.9"/><circle cx="283.6" cy="253.8" r="1.1"/><circle cx="281.9" cy="252.6" r="0.9"/><circle cx="309.7" cy="257.2" r="1.3"/><circle cx="313.1" cy="243.9" r="1.1"/><circle cx="295.8" cy="252.4" r="1.1"/><circle cx="309.3" cy="250.4" r="0.9"/><circle cx="329.3" cy="254.3" r="1.3"/><circle cx="266.5" cy="252.2" r="1.1"/><circle cx="324.3" cy="242.9" r="1.1"/><circle cx="292.1" cy="252.3" r="1.3"/><circle cx="284.0" cy="243.7" r="1.1"/><circle cx="297.8" cy="256.3" r="0.9"/><circle cx="292.5" cy="254.1" r="1.3"/><circle cx="290.2" cy="252.5" r="1.1"/><circle cx="280.8" cy="254.1" r="1.3"/><circle cx="299.0" cy="255.7" r="1.1"/><circle cx="317.7" cy="254.9" r="1.1"/><circle cx="341.3" cy="253.8" r="1.1"/><circle cx="313.4" cy="256.7" r="0.9"/><circle cx="274.7" cy="250.8" r="0.9"/><circle cx="302.7" cy="248.2" r="1.1"/><circle cx="298.8" cy="255.6" r="1.3"/><circle cx="293.4" cy="249.0" r="0.9"/><circle cx="317.9" cy="250.3" r="1.3"/><circle cx="320.1" cy="246.7" r="1.1"/><circle cx="341.8" cy="250.8" r="1.3"/><circle cx="319.9" cy="253.0" r="1.1"/><circle cx="296.6" cy="250.2" r="1.1"/><circle cx="298.9" cy="257.2" r="0.9"/><circle cx="302.8" cy="255.7" r="1.3"/><circle cx="302.2" cy="257.7" r="0.9"/><circle cx="308.9" cy="242.6" r="1.3"/><circle cx="257.3" cy="252.3" r="1.3"/><circle cx="292.8" cy="248.0" r="1.1"/><circle cx="311.1" cy="250.3" r="0.9"/><circle cx="347.4" cy="247.4" r="1.1"/><circle cx="303.1" cy="252.6" r="0.9"/><circle cx="286.5" cy="254.7" r="1.1"/><circle cx="301.9" cy="246.6" r="1.3"/><circle cx="253.2" cy="251.9" r="1.3"/><circle cx="290.5" cy="247.3" r="0.9"/><circle cx="315.0" cy="253.8" r="1.3"/><circle cx="335.8" cy="250.8" r="1.1"/><circle cx="306.4" cy="243.2" r="1.1"/><circle cx="323.6" cy="251.0" r="1.3"/><circle cx="298.1" cy="254.3" r="0.9"/><circle cx="336.5" cy="248.2" r="1.3"/><circle cx="312.9" cy="255.3" r="1.1"/><circle cx="302.7" cy="257.0" r="0.9"/><circle cx="322.5" cy="252.0" r="0.9"/>
+                    </g>
+                    <!-- Big mushroom growing out of the bag -->
+                    <path d="M170 230 C214 222 250 204 296 172" stroke="#FBF1DE" stroke-width="22" stroke-linecap="round" fill="none"/>
+                    <path d="M170 236 C212 228 248 212 292 182" stroke="#EAD9BC" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    <g class="sim-cap">
+                      <ellipse cx="304" cy="168" rx="86" ry="13" fill="#F3D9B8"/>
+                      <g stroke="#C9A27A" stroke-width="2" stroke-linecap="round">
+                        <path d="M228 170 L290 176 M246 174 L294 178 M380 170 L318 176 M362 174 L314 178"/>
+                      </g>
+                      <path d="M216 168 C216 112 254 82 304 82 C354 82 392 112 392 168 C360 160 248 160 216 168 Z" fill="#7B4A2D"/>
+                      <path d="M244 116 C254 100 270 92 288 88" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+                      <circle cx="270" cy="118" r="8" fill="#FBF1DE"/>
+                      <circle cx="318" cy="104" r="6" fill="#FBF1DE"/>
+                      <circle cx="350" cy="134" r="9" fill="#FBF1DE"/>
+                    </g>
+                    <!-- Falling spores (while tapping) -->
+                    <g class="sim-spores" fill="url(#s2-glow)">
+                      <circle class="sim-spore" cx="262" cy="180" r="4"/>
+                      <circle class="sim-spore" cx="280" cy="176" r="3"/>
+                      <circle class="sim-spore" cx="296" cy="182" r="4"/>
+                      <circle class="sim-spore" cx="312" cy="178" r="3"/>
+                      <circle class="sim-spore" cx="328" cy="182" r="4"/>
+                      <circle class="sim-spore" cx="344" cy="176" r="3"/>
+                      <circle class="sim-spore" cx="288" cy="190" r="3"/>
+                      <circle class="sim-spore" cx="320" cy="192" r="3"/>
+                    </g>
+                    <!-- Mirror + close-up of the gills (after step 1) -->
+                    <g class="sim-mirror">
+                      <path d="M228 238 L214 290" stroke="#7B4A2D" stroke-width="6" stroke-linecap="round"/>
+                      <ellipse cx="232" cy="222" rx="24" ry="16" fill="#D9E6EE" stroke="#B8ADA0" stroke-width="4"/>
+                      <path d="M218 222 L246 222 M222 216 L242 228 M222 228 L242 216" stroke="#C9A27A" stroke-width="1.5"/>
+                      <path d="M210 214 C180 190 160 160 150 146" fill="none" stroke="#3A2318" stroke-width="2" stroke-dasharray="5 5"/>
+                      <circle cx="96" cy="86" r="70" fill="#FFFFFF" stroke="#7B4A2D" stroke-width="5"/>
+                      <g clip-path="url(#s2-zoom-clip)">
+                        <rect x="26" y="16" width="140" height="140" fill="#F3D9B8"/>
+                        <g stroke="#B88B5E" stroke-width="2.5" stroke-linecap="round">
+                          <path d="M96 30 L30 70 M96 30 L36 100 M96 30 L50 134 M96 30 L72 156 M96 30 L96 160 M96 30 L120 156 M96 30 L142 134 M96 30 L156 100 M96 30 L162 70 M96 30 L40 52 M96 30 L152 52"/>
+                        </g>
+                        <circle cx="96" cy="30" r="12" fill="#FBF1DE"/>
+                      </g>
+                      <rect x="56" y="140" width="80" height="24" rx="12" fill="#3E6B3A"/>
+                      <text class="svg-label" x="96" y="157" font-size="14" fill="#FFFFFF" text-anchor="middle">הדפים</text>
+                    </g>
+                    <!-- Close-up of the spores on the dark paper (after step 2, replaces the gills close-up) -->
+                    <g class="sim-spore-zoom">
+                      <path d="M250 252 C210 220 176 186 156 140" fill="none" stroke="#3A2318" stroke-width="2" stroke-dasharray="5 5"/>
+                      <circle cx="96" cy="86" r="70" fill="#2B1C14" stroke="#7B4A2D" stroke-width="5"/>
+                      <g clip-path="url(#s2-zoom-clip)" fill="#F1E4CC">
+                        <circle cx="75.3" cy="31.1" r="2.8"/><circle cx="114.4" cy="38.4" r="2.4"/><circle cx="130.8" cy="75.9" r="2"/><circle cx="129.0" cy="110.6" r="2.4"/><circle cx="109.4" cy="131.5" r="1.6"/><circle cx="47.9" cy="92.2" r="1.6"/><circle cx="106.5" cy="68.1" r="2.8"/><circle cx="106.5" cy="35.1" r="2.8"/><circle cx="126.3" cy="60.6" r="2.4"/><circle cx="145.9" cy="116.3" r="2.8"/><circle cx="45.6" cy="97.9" r="1.6"/><circle cx="92.1" cy="61.6" r="2"/><circle cx="141.4" cy="93.9" r="2.8"/><circle cx="104.0" cy="64.5" r="2.8"/><circle cx="76.5" cy="56.3" r="2"/><circle cx="149.2" cy="93.2" r="1.6"/><circle cx="38.8" cy="76.4" r="2.8"/><circle cx="122.4" cy="83.8" r="2"/><circle cx="123.2" cy="90.8" r="2"/><circle cx="98.9" cy="51.9" r="2.8"/><circle cx="103.5" cy="73.2" r="2.4"/><circle cx="135.1" cy="56.7" r="2.8"/><circle cx="122.2" cy="36.2" r="2"/><circle cx="53.5" cy="77.4" r="1.6"/><circle cx="132.9" cy="48.1" r="1.6"/><circle cx="99.8" cy="63.1" r="2"/><circle cx="45.6" cy="94.5" r="1.6"/><circle cx="76.2" cy="124.4" r="2.8"/><circle cx="100.2" cy="66.9" r="1.6"/><circle cx="96.3" cy="117.6" r="1.6"/><circle cx="51.1" cy="83.8" r="1.6"/><circle cx="52.0" cy="102.4" r="2"/><circle cx="81.8" cy="48.2" r="2.8"/><circle cx="66.2" cy="84.5" r="2.4"/><circle cx="146.1" cy="59.6" r="2"/><circle cx="107.9" cy="67.2" r="1.6"/><circle cx="69.7" cy="107.1" r="2"/><circle cx="71.1" cy="98.0" r="2.4"/><circle cx="108.0" cy="30.5" r="2"/><circle cx="140.7" cy="68.1" r="2.4"/><circle cx="131.1" cy="130.1" r="2.8"/><circle cx="107.1" cy="143.5" r="2.8"/><circle cx="114.2" cy="70.0" r="2"/><circle cx="116.8" cy="119.5" r="2.8"/><circle cx="81.9" cy="108.5" r="2.4"/><circle cx="126.4" cy="105.9" r="2.4"/><circle cx="58.5" cy="72.7" r="1.6"/><circle cx="63.7" cy="114.7" r="2.4"/><circle cx="80.8" cy="84.8" r="2"/><circle cx="115.1" cy="82.6" r="2.4"/><circle cx="88.2" cy="142.6" r="2"/><circle cx="93.2" cy="107.4" r="2.8"/><circle cx="124.9" cy="46.0" r="2.4"/><circle cx="59.5" cy="110.5" r="2.8"/><circle cx="90.5" cy="68.9" r="1.6"/><circle cx="103.9" cy="61.5" r="1.6"/><circle cx="95.1" cy="93.7" r="1.6"/><circle cx="101.5" cy="69.5" r="2"/><circle cx="146.9" cy="108.7" r="2.8"/><circle cx="155.7" cy="90.3" r="2.8"/><circle cx="123.8" cy="72.2" r="2"/><circle cx="144.7" cy="99.6" r="1.6"/><circle cx="126.1" cy="80.1" r="2"/><circle cx="106.0" cy="118.0" r="2.4"/><circle cx="69.3" cy="80.7" r="2.8"/><circle cx="70.7" cy="86.0" r="2.4"/><circle cx="115.8" cy="29.5" r="1.6"/><circle cx="147.1" cy="90.9" r="2"/><circle cx="66.4" cy="83.3" r="2.8"/><circle cx="138.6" cy="119.6" r="2.8"/><circle cx="71.4" cy="49.1" r="2.8"/><circle cx="128.7" cy="79.8" r="2"/><circle cx="130.9" cy="82.1" r="2"/><circle cx="66.8" cy="105.9" r="1.6"/><circle cx="99.7" cy="79.9" r="2.4"/><circle cx="83.2" cy="92.0" r="2.8"/><circle cx="129.8" cy="50.3" r="2.4"/><circle cx="55.4" cy="57.0" r="1.6"/><circle cx="73.0" cy="92.0" r="2.8"/><circle cx="132.2" cy="86.8" r="2.4"/><circle cx="139.7" cy="78.4" r="2"/><circle cx="151.0" cy="98.1" r="2"/><circle cx="94.8" cy="87.5" r="2.8"/><circle cx="123.4" cy="101.9" r="2"/><circle cx="96.6" cy="138.9" r="1.6"/><circle cx="94.4" cy="103.9" r="2.8"/><circle cx="63.8" cy="66.5" r="2.4"/><circle cx="86.3" cy="113.3" r="2"/><circle cx="68.1" cy="43.6" r="2.8"/><circle cx="100.6" cy="35.3" r="2.8"/>
+                      </g>
+                      <rect x="52" y="140" width="88" height="24" rx="12" fill="#3E6B3A"/>
+                      <text class="svg-label" x="96" y="157" font-size="14" fill="#FFFFFF" text-anchor="middle">הנְבָגִים</text>
+                    </g>
+                  </svg>
+                </figure>
+
+                <div class="sim__panel">
+                  <p class="sim__hint" id="s2-hint">שני שלבים קצרים: קודם מציצים עם מראה, ואחר כך טופחים על הכּוֹבַע.</p>
+                  <div class="sim__actions" role="group" aria-labelledby="s2-hint">
+                    <button type="button" class="btn btn-candy btn-candy--secondary btn-candy--sm" id="s2-mirror-button">שלב 1: הניחו מראה מתחת לכּוֹבַע</button>
+                    <button type="button" class="btn btn-candy btn-candy--secondary btn-candy--sm" id="s2-tap-button" hidden>שלב 2: טפחו בעדינות על הכּוֹבַע</button>
+                  </div>
+                  <div class="bubble" id="s2-bubble">
+                    <div class="bubble__body"><p id="s2-bubble-text">מרגישים את הערפל? מה לדעתכם מסתתר מתחת לכּוֹבַע הגדול?</p></div>
+                  </div>
+                  <div class="done-alert" id="home-done-1" tabindex="-1" hidden>
+                    <span class="done-alert__check" aria-hidden="true">✓</span>
+                    <p>גיליתם איך הפִּטְרִיָּה מפיצה נְבָגִים מתחת לכּוֹבַע!</p>
+                    <a href="#home-station-3" class="btn btn-candy btn-candy--game btn-candy--sm">
+                      <span>ממשיכים לתחנה 3</span>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-next"></use></svg>
+                    </a>
+                  </div>
+                  <p class="visually-hidden" id="s2-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Home · Station 3 -->
+            <article class="station" id="home-station-3" aria-labelledby="home-s3-title" tabindex="-1">
+              <p class="station__number" data-station-badge="home-2" data-done="false">תחנה 3 מתוך 3</p>
+              <h3 class="station__title" id="home-s3-title">תחנה 3: עמדת הקטיף – הדור הבא של הפטריות</h3>
+              <div class="station__intro">
+                <p>בערך שבוע אחרי שהפטריות הציצו החוצה בחממת הערפול, הכובעים נפתחים לרווחה והפטריות מגיעות לגודל המלא שלהן. זהו הרגע המדויק לקטיף – לפני שהכּוֹבַע מתייבש ומסיים את תפקידו.</p>
+                <p>למה חשוב איך קוטפים? הפִּטְרִיָּה שאנחנו קוטפים היא רק גוף הפרי הזמני, בזמן שרשת התַּפְטִיר הלבנה שבתוך השקית היא הגוף הקבוע. אם קוטפים בעדינות בלי לפגוע בתַּפְטִיר, אותה שקית תוכל להצמיח בעוד שבוע-שבועיים גל חדש לגמרי של פטריות!</p>
+              </div>
+
+              <div class="sim">
+                <figure class="sim__stage" id="s3-stage">
+                  <svg id="s3-svg" viewBox="0 0 480 320" role="img" aria-labelledby="s3-svg-title" focusable="false">
+                    <title id="s3-svg-title">איור: שולחן עבודה בחווה. על השולחן שקית תַּפְטִיר שממנה צומח אשכול פטריות בשל ומוכן לקטיף, ולידה סלסילת קטיף קלועה.</title>
+                    <defs>
+                      <filter id="s3-glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="4"/>
+                      </filter>
+                    </defs>
+                    <!-- Barn wall -->
+                    <rect width="480" height="320" fill="#F1E4CC"/>
+                    <g stroke="#EAD9BC" stroke-width="3">
+                      <path d="M0 60 H480 M0 120 H480 M0 180 H480"/>
+                    </g>
+                    <!-- Table -->
+                    <rect x="0" y="244" width="480" height="20" fill="#7B4A2D"/>
+                    <path d="M40 264 V320 M440 264 V320" stroke="#5A3825" stroke-width="14"/>
+                    <!-- Basket back -->
+                    <path d="M300 196 H448 L434 244 H314 Z" fill="#B07A3A"/>
+                    <!-- Bag with the mycelium inside -->
+                    <path d="M58 132 C56 176 56 214 58 244 H192 C194 214 194 176 192 132 Z" fill="#F7F1E4"/>
+                    <g class="sim-glow" filter="url(#s3-glow-filter)">
+                      <path d="M70 150 C100 166 150 140 182 158 M68 184 C104 198 146 172 184 192 M70 218 C104 230 150 208 182 226" fill="none" stroke="#F4C542" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <g fill="none" stroke="#D9CDB6" stroke-width="2" stroke-linecap="round">
+                      <path d="M70 150 C100 166 150 140 182 158 M68 184 C104 198 146 172 184 192 M70 218 C104 230 150 208 182 226"/>
+                      <path d="M96 136 C90 170 104 200 94 240 M150 136 C160 176 140 206 152 240"/>
+                    </g>
+                    <!-- Torn hole where the mycelium was pulled out -->
+                    <ellipse class="sim-hole" cx="125" cy="140" rx="36" ry="12" fill="#5A3825"/>
+                    <!-- Mushroom cluster (moves when picked) -->
+                    <g class="sim-cluster" id="s3-cluster">
+                      <g class="sim-torn" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M110 132 C106 146 112 156 104 170 M124 132 C126 150 118 160 124 176 M138 132 C144 146 136 158 146 168 M118 134 C110 144 98 146 92 156"/>
+                      </g>
+                      <path d="M100 132 C98 112 96 96 90 84" stroke="#FBF1DE" stroke-width="12" stroke-linecap="round" fill="none"/>
+                      <path d="M126 132 C126 110 126 90 128 70" stroke="#FBF1DE" stroke-width="14" stroke-linecap="round" fill="none"/>
+                      <path d="M150 132 C154 116 160 104 168 94" stroke="#FBF1DE" stroke-width="11" stroke-linecap="round" fill="none"/>
+                      <path d="M56 90 C56 64 72 50 92 50 C112 50 126 64 126 90 C108 84 74 84 56 90 Z" fill="#C9A27A"/>
+                      <path d="M92 74 C92 44 108 28 130 28 C152 28 168 44 168 74 C148 68 112 68 92 74 Z" fill="#B88B5E"/>
+                      <path d="M140 98 C140 76 154 64 172 64 C190 64 204 76 204 98 C188 92 156 92 140 98 Z" fill="#C9A27A"/>
+                      <circle cx="116" cy="46" r="5" fill="#FBF1DE"/>
+                      <circle cx="146" cy="40" r="4" fill="#FBF1DE"/>
+                      <circle cx="78" cy="66" r="4" fill="#FBF1DE"/>
+                      <circle cx="176" cy="78" r="4" fill="#FBF1DE"/>
+                      <rect x="94" y="126" width="64" height="10" rx="5" fill="#EAD9BC"/>
+                    </g>
+                    <!-- Basket front (drawn after the cluster so the cluster sits inside) -->
+                    <path d="M296 214 H452 L436 268 H312 Z" fill="#C9971C"/>
+                    <g stroke="#8A5A1E" stroke-width="2.5" stroke-linecap="round">
+                      <path d="M306 230 H442 M310 246 H438 M316 260 H432"/>
+                      <path d="M330 216 L334 266 M360 216 L362 266 M390 216 L388 266 M420 216 L414 266"/>
+                    </g>
+                    <path d="M310 214 C320 150 428 150 438 214" fill="none" stroke="#8A5A1E" stroke-width="8" stroke-linecap="round"/>
+                  </svg>
+                </figure>
+
+                <div class="sim__panel">
+                  <p class="sim__hint" id="s3-hint">אתגר הקטיף העדין: איך הכי נכון לקטוף את האשכול?</p>
+                  <div class="sim__actions" role="group" aria-labelledby="s3-hint">
+                    <button type="button" class="btn btn-candy btn-candy--secondary btn-candy--sm" data-harvest="pull" aria-pressed="false">משיכה חזקה למעלה</button>
+                    <button type="button" class="btn btn-candy btn-candy--secondary btn-candy--sm" data-harvest="twist" aria-pressed="false">אחיזה בבסיס וסיבוב עדין</button>
+                  </div>
+                  <div class="bubble" id="s3-bubble">
+                    <div class="bubble__body"><p id="s3-bubble-text">האשכול בשל ומוכן! בחרו איך לקטוף אותו.</p></div>
+                  </div>
+                  <div class="done-alert" id="home-done-2" tabindex="-1" hidden>
+                    <span class="done-alert__check" aria-hidden="true">✓</span>
+                    <p>קטפתם בעדינות ושמרתם על התַּפְטִיר! סיימתם את תחנה 3.</p>
+                  </div>
+                  <p class="visually-hidden" id="s3-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- ================= Route: companion for the farm visit ================= -->
+          <div id="tour-farm" data-mode-panel="farm" hidden>
+
+            <!-- Farm · Station 1 -->
+            <article class="station" id="farm-station-1" aria-labelledby="farm-s1-title">
+              <p class="station__number" data-station-badge="farm-0" data-done="false">תחנה 1 מתוך 3</p>
+              <h3 class="station__title" id="farm-s1-title">תחנה 1: חדר הדגירה – איפה הפִּטְרִיָּה מתחילה?</h3>
+              <div class="station__where">
+                <h4>איפה אנחנו ומה קורה כאן?</h4>
+                <p>עצרו רגע והביטו סביבכם! נכנסתם לחדר הדגירה של החווה. השקיות השקופות שאתם רואים על המדפים מלאות בקש ובשבבי עץ לחים – זהו מצע הגידול (המזון של הפִּטְרִיָּה). לתוך כל שקית הכניסו נְבָגִים זעירים, ועכשיו השקיות נחות כאן בחושך ובחמימות במשך כשלושה שבועות.</p>
+                <p>למה מחכים? כדי שחוטים דקיקים הנקראים קורים יתפשטו בתוך השקית וייצרו רשת לבנה צפופה שנקראת תַּפְטִיר – הגוף האמיתי של הפִּטְרִיָּה. רק כשהשקית תהפוך ללבנה לגמרי, הפִּטְרִיָּה תהיה חזקה מספיק כדי להצמיח כּוֹבַע!</p>
+              </div>
+              <h4 class="station__subtitle">מהלך הפעילות בשלבים</h4>
+              <ol class="farm-steps">
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">1</span><span><span class="visually-hidden">שלב 1: </span>מחפשים הבדלים על המדפים</span></h5>
+                    <p>הסתכלו על המדפים סביבכם וחפשו שתי שקיות שונות זו מזו: שקית "צעירה" שעדיין נראית חומה ומלאה בקש, ושקית "בוגרת" שהפכה ללבנה לגמרי.</p>
+                  </div>
+                  <figure class="farm-photo">
+                    <img src="assets/images/station1-1.jpg" width="1200" height="900" alt="שתי שקיות על מדף בחדר הדגירה: שקית צעירה עם מצע קש בצבע חום־זהוב, ולידה שקית בוגרת שהתַּפְטִיר הלבן כבר מילא כמעט לגמרי" loading="lazy" decoding="async">
+                  </figure>
+                </li>
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">2</span><span><span class="visually-hidden">שלב 2: </span>מדליקים פנס – בלשי הקורים</span></h5>
+                    <p>הדליקו את הפנס בטלפון והאירו מקרוב על השקית הלבנה. התבוננו מבעד לניילון: תוכלו לראות אלפי חוטים דקיקים ולבנים (קורים) שזורמים לכל הכיוונים ומתחברים לרשת אחת צפופה (תַּפְטִיר).</p>
+                  </div>
+                  <figure class="farm-photo">
+                    <img src="assets/images/station1-2.jpg" width="1200" height="900" alt="ילד מאיר בפנס הטלפון על שקית תַּפְטִיר, ובתוך אלומת האור נראית רשת לבנה וצפופה של קורים" loading="lazy" decoding="async">
+                  </figure>
+                </li>
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">3</span><span><span class="visually-hidden">שלב 3: </span>מבחן החום (נגיעה עדינה)</span></h5>
+                    <p>הניחו בעדינות את גב כף היד על דופן השקית הלבנה (בלי ללחוץ ובלי לנקב את השקית!). מרגישים שהיא מעט חמימה? זה לא מהמזגן – התַּפְטִיר מפרק עכשיו את הקש ומייצר אנרגיה וחום בזמן שהוא אוכל!</p>
+                  </div>
+                  <figure class="farm-photo">
+                    <img src="assets/images/station1-3.jpg" width="1200" height="900" alt="יד של ילד מונחת בעדינות על צד של שקית תַּפְטִיר לבנה על המדף" loading="lazy" decoding="async">
+                  </figure>
+                </li>
+              </ol>
+              <div class="station__finish">
+                <p id="farm-s1-question"><span class="visually-hidden">שלב 4: סימון התקדמות. </span>הארתם את השקית והרגשתם את החום?</p>
+                <button type="button" class="btn btn-candy done-toggle" data-farm-station="0" aria-pressed="false" aria-describedby="farm-s1-question">סמנו שסיימתם את תחנה 1 ✓</button>
+              </div>
+            </article>
+
+            <!-- Farm · Station 2 -->
+            <article class="station" id="farm-station-2" aria-labelledby="farm-s2-title" tabindex="-1">
+              <p class="station__number" data-station-badge="farm-1" data-done="false">תחנה 2 מתוך 3</p>
+              <h3 class="station__title" id="farm-s2-title">תחנה 2: חממת הערפול – אחרי הגשם</h3>
+              <div class="station__where">
+                <h4>איפה אנחנו ומה קורה כאן?</h4>
+                <p>מרגישים שהאוויר כאן קריר ולח יותר? ברוכים הבאים לחממת הערפול! אחרי שהשקיות התמלאו בתַּפְטִיר לבן בחדר הדגירה, העבירו אותן לכאן ופתחו בהן פתחים קטנים. מתזי הערפל שאתם רואים מדמים יום סתווי אחרי הגשם.</p>
+                <p>למה עושים את זה? הלחות, הקרירות והאוויר הצח מאותתים לתַּפְטִיר שהגיע הזמן להתרבות. לכן הוא דוחף החוצה את גוף הפרי – הפִּטְרִיָּה המוכרת לנו: רֶגֶל שמרימה אותה אל האוויר, כּוֹבַע שמגן כמו מטרייה, ומתחתיו שורות של דפים שמהם משתחררים מיליוני נְבָגִים זעירים ברוח.</p>
+              </div>
+              <h4 class="station__subtitle">מהלך הפעילות בשלבים</h4>
+              <ol class="farm-steps">
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">1</span><span><span class="visually-hidden">שלב 1: </span>תצפית על פטריות בגדלים שונים</span></h5>
+                    <p>הביטו סביב על השקיות שבחממה וחפשו אשכולות פטריות בשלבים שונים: "תינוקות" קטנים שרק מבצבצים מהפתח בשקית, לצד פטריות בוגרות שהכּוֹבַע שלהן כבר נפתח לרווחה כמו מטרייה. שימו לב איך הרֶגֶל מרחיקה את הכּוֹבַע מהשקית אל האוויר הפתוח.</p>
+                  </div>
+                  <figure class="farm-photo">
+                    <img src="assets/images/station2-1.jpg" width="1200" height="900" alt="אשכול פטריות פורץ מפתח בשקית בחממת הערפול: פטריות גדולות עם כובע פתוח לצד פטריות קטנות וצעירות" loading="lazy" decoding="async">
+                  </figure>
+                </li>
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">2</span><span><span class="visually-hidden">שלב 2: </span>הצצה מתחת לפִּטְרִיָּה (עם מראה)</span></h5>
+                    <p>קחו מראה קטנה מעמדת הפעילות (או פתחו את המצלמה הקדמית בטלפון במצב סלפי) והניחו בעדינות מתחת לכּוֹבַע של פִּטְרִיָּה בוגרת – בלי לקטוף אותה! הציצו פנימה ותגלו שורות צפופות של מחיצות דקות הנקראות דפים, שמוגנות מתחת לכּוֹבַע מפני טיפות המים.</p>
+                  </div>
+                  <figure class="farm-photo">
+                    <img src="assets/images/station2-2.jpg" width="1200" height="900" alt="יד מחזיקה מראה עגולה מתחת לכובע של פטרייה, ובמראה נראות שורות הדפים הצפופות" loading="lazy" decoding="async">
+                  </figure>
+                </li>
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">3</span><span><span class="visually-hidden">שלב 3: </span>גילוי הנְבָגִים על נייר כהה</span></h5>
+                    <p>קחו דף נייר כהה מהעמדה והחזיקו אותו צמוד מתחת לכּוֹבַע של פִּטְרִיָּה בוגרת ופתוחה. טפחו באצבע אחת בעדינות רבה על גב הכּוֹבַע (2–3 טפיחות קלות). הרימו את הנייר והביטו מקרוב: האבקה הבהירה והדקיקה שנשרה עליו היא נְבָגִים – "הזרעים" המיקרוסקופיים של הפִּטְרִיָּה!</p>
+                  </div>
+                  <figure class="farm-photo farm-photo--gif" data-gif>
+                    <img src="assets/images/station2-3-still.jpg" data-still="assets/images/station2-3-still.jpg" data-gif-src="assets/images/station2-3.gif" width="640" height="360" alt="סרטון קצר: יד מחזיקה נייר כהה מתחת לכובע של פטרייה, אצבע טופחת בעדינות על הכובע, ועל הנייר נשארת אבקה בהירה של נְבָגִים" loading="lazy" decoding="async">
+                    <button type="button" class="gif-toggle" aria-pressed="false">
+                      <svg class="icon gif-toggle__icon--pause" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
+                      <svg class="icon gif-toggle__icon--play" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+                      <span class="gif-toggle__label">עצירת הסרטון</span>
+                    </button>
+                  </figure>
+                </li>
+              </ol>
+              <div class="station__finish">
+                <p id="farm-s2-question"><span class="visually-hidden">שלב 4: סימון התקדמות. </span>הצצתם מתחת לכּוֹבַע וגיליתם את הנְבָגִים?</p>
+                <button type="button" class="btn btn-candy done-toggle" data-farm-station="1" aria-pressed="false" aria-describedby="farm-s2-question">סמנו שסיימתם את תחנה 2 ✓</button>
+              </div>
+            </article>
+
+            <!-- Farm · Station 3 -->
+            <article class="station" id="farm-station-3" aria-labelledby="farm-s3-title" tabindex="-1">
+              <p class="station__number" data-station-badge="farm-2" data-done="false">תחנה 3 מתוך 3</p>
+              <h3 class="station__title" id="farm-s3-title">תחנה 3: עמדת הקטיף – הדור הבא של הפטריות</h3>
+              <div class="station__where">
+                <h4>איפה אנחנו ומה קורה כאן?</h4>
+                <p>הגעתם לתחנה האחרונה בסיור! כאן פוגשים את הפטריות בשיא הבשלות שלהן – רגע אחרי שהכובעים נפתחו לרווחה.</p>
+                <p>למה חשוב לקטוף בשיטה מיוחדת? הפִּטְרִיָּה שאתם קוטפים היא רק גוף הפרי הזמני, ואילו הרשת הלבנה שבתוך השקית היא התַּפְטִיר – הגוף הקבוע של הפִּטְרִיָּה. אם מושכים חזק למעלה, תולשים את התַּפְטִיר החוצה והשקית לא תצמיח יותר פטריות. כשמסובבים בעדינות בבסיס, שומרים על התַּפְטִיר שלם בפנים כדי שיצמיח עוד גל של פטריות!</p>
+              </div>
+              <h4 class="station__subtitle">מהלך הפעילות בשלבים</h4>
+              <ol class="farm-steps">
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">1</span><span><span class="visually-hidden">שלב 1: </span>בוחרים אשכול מוכן לקטיף</span></h5>
+                    <p>הסתכלו על השקיות שבעמדת הקטיף וחפשו אשכול פטריות שהכובעים שלו כבר פתוחים, גדולים ומוצקים (לפני שהשוליים מתחילים להתייבש).</p>
+                  </div>
+                  <figure class="farm-photo">
+                    <img src="assets/images/station3-1.jpg" width="1200" height="900" alt="אשכול גדול של פטריות בשלות על שקית תַּפְטִיר בעמדת הקטיף, ולידו סל קש" loading="lazy" decoding="async">
+                  </figure>
+                </li>
+                <li class="farm-step">
+                  <div class="farm-step__text">
+                    <h5 class="farm-step__title"><span class="farm-step__num" aria-hidden="true">2</span><span><span class="visually-hidden">שלב 2: </span>קטיף בסיבוב עדין (שומרים על התַּפְטִיר!)</span></h5>
+                    <p>אחזו באשכול נמוך ככל האפשר – ממש בבסיס הרֶגֶל, קרוב לפתח השקית. סובבו את האשכול בעדינות הצידה (בלי למשוך בכוח!) עד שגוף הפרי מתנתק בצורה נקייה, והניחו אותו בסלסילה. הציצו בפתח השקית: הרשת הלבנה (התַּפְטִיר) נשארה שלמה בפנים ותצמיח בקרוב פטריות חדשות!</p>
+                  </div>
+                  <figure class="farm-photo farm-photo--gif" data-gif>
+                    <img src="assets/images/station3-2-still.jpg" data-still="assets/images/station3-2-still.jpg" data-gif-src="assets/images/station3-2.gif" width="640" height="360" alt="סרטון קצר: ידיים אוחזות בבסיס האשכול ומסובבות אותו בעדינות, והפטריות יוצאות מהשקית בלי לתלוש אותה" loading="lazy" decoding="async">
+                    <button type="button" class="gif-toggle" aria-pressed="false">
+                      <svg class="icon gif-toggle__icon--pause" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
+                      <svg class="icon gif-toggle__icon--play" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+                      <span class="gif-toggle__label">עצירת הסרטון</span>
+                    </button>
+                  </figure>
+                </li>
+              </ol>
+              <div class="station__finish">
+                <p id="farm-s3-question"><span class="visually-hidden">שלב 3: סימון התקדמות. </span>קטפתם את הפטריות בסיבוב עדין?</p>
+                <button type="button" class="btn btn-candy done-toggle" data-farm-station="2" aria-pressed="false" aria-describedby="farm-s3-question">סמנו שסיימתם את תחנה 3 ✓</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Celebration once all 3 stations of the route are done -->
+          <div class="done-alert done-alert--festive tour-complete" id="tour-complete" tabindex="-1" hidden>
+            <svg class="icon icon-64" aria-hidden="true" focusable="false"><use href="#icon-prize"></use></svg>
+            <p>השלמתם את כל 3 תחנות הסיור! הבנתם איך המחזור מתחיל בתַּפְטִיר, עובר דרך גוף הפרי וחוזר חלילה ✓</p>
+            <a href="#quiz-section" class="btn btn-candy btn-candy--game btn-candy--sm">
+              <span>לחידון!</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-prize"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Summary quiz (sage mist, no texture) -->
+    <section id="quiz-section" class="section section--sage" aria-labelledby="quiz-title" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="quiz-title">חידון סיכום: מה גילינו במחילה?</h2>
+          <p class="section-lead">ממלאים פרטים, עונים על שתי השאלות ולוחצים "בדיקת תשובות". אחרי הבדיקה אפשר להגיש.</p>
+        </div>
+
+        <div class="section-panel">
+          <form id="quiz-form" novalidate>
+            <p class="form-text mb-4">כל השדות והשאלות בחידון הם חובה.</p>
+
+            <!-- A. Visitor details -->
+            <fieldset class="quiz-details">
+              <legend class="form-legend"><h3 class="quiz-question__title mb-0">פרטי המבקרים</h3></legend>
+              <div class="row g-3 align-items-start">
+                <div class="col-12 col-md-6" id="name-field">
+                  <label for="visitor-name" class="form-label">שם הילד/ה או המשפחה</label>
+                  <input type="text" class="form-control" id="visitor-name" name="visitorName" autocomplete="name" required aria-describedby="visitor-name-error">
+                  <p class="invalid-feedback" id="visitor-name-error" hidden></p>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="favorite-station" class="form-label">איזו תחנה הכי אהבתם בסיור?</label>
+                  <select class="form-select" id="favorite-station" name="favoriteStation" required aria-describedby="favorite-station-error">
+                    <option value="">בחרו תחנה...</option>
+                    <option value="1">תחנה 1 – חדר הדגירה החשוך</option>
+                    <option value="2">תחנה 2 – חממת הערפול</option>
+                    <option value="3">תחנה 3 – עמדת הקטיף</option>
+                  </select>
+                  <p class="invalid-feedback" id="favorite-station-error" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- B. Question 1: identify a part and its role (version depends on the route) -->
+            <fieldset class="field-group" id="q1-group" aria-describedby="q1-error">
+              <legend class="form-legend">
+                <h3 class="quiz-question__title">שאלה 1</h3>
+                <span class="text-body-l" id="q1-text-home" hidden>איך קוראים לחלק הלבן שמתחת לאדמה ומה הוא עושה?</span>
+                <span class="text-body-l" id="q1-text-farm" hidden>נזכרים בתחנה 1 (חדר הדגירה): כשחיפשנו שקית בוגרת והארנו עליה בפנס, ראינו רשת לבנה צפופה שחיממה את השקית. איך קוראים לה ומה היא עושה?</span>
+                <span class="text-body-l" id="q1-text-none">זיהוי חלק ותפקידו</span>
+              </legend>
+
+              <p class="quiz-mode-prompt" id="q1-mode-prompt">שאלה 1 מותאמת למסלול הלמידה שלכם. <a href="#mode-choice" id="q1-mode-link">בחרו מסלול בסיור</a> והשאלה תופיע כאן.</p>
+
+              <div id="q1-body" hidden>
+                <svg class="quiz-mini-art" id="q1-art" viewBox="0 0 260 150" role="img" aria-labelledby="quiz-mini-art-title" focusable="false" hidden>
+                  <title id="quiz-mini-art-title">איור מוקטן: רשת חוטים לבנה ומוארת שמתפשטת בתוך האדמה, מתחת לפִּטְרִיָּה</title>
+                  <rect width="260" height="150" fill="#FBF1DE"/>
+                  <path d="M118 10 C116 26 114 40 112 54 C122 57 138 57 148 54 C146 40 144 26 142 10 Z" fill="#3A2318" opacity="0.35"/>
+                  <path d="M0 52 C60 46 120 58 260 48 V150 H0 Z" fill="#5A3825"/>
+                  <path d="M0 52 C60 46 120 58 260 48 V60 C140 68 60 58 0 64 Z" fill="#7B4A2D"/>
+                  <g fill="none" stroke="#FFF3DC" stroke-width="3" stroke-linecap="round">
+                    <path d="M130 56 C120 74 96 82 70 88 C50 92 34 100 14 98"/>
+                    <path d="M130 56 C136 76 160 86 192 90 C214 94 232 104 250 102"/>
+                    <path d="M130 56 C128 84 126 110 132 144"/>
+                    <path d="M70 88 C62 106 52 122 36 140"/>
+                    <path d="M192 90 C200 110 214 126 232 142"/>
+                    <path d="M128 104 C110 112 98 126 88 146" stroke-width="2"/>
+                    <path d="M130 110 C148 116 164 128 176 146" stroke-width="2"/>
+                  </g>
+                </svg>
+
+                <div class="option-list">
+                  <div class="form-check option-card">
+                    <input class="form-check-input" type="radio" name="q1" id="q1-option-mycelium" value="mycelium" required>
+                    <label class="form-check-label" for="q1-option-mycelium">התַּפְטִיר – רשת קורים שסופגת מים ומזון מתוך מצע הגידול</label>
+                  </div>
+                  <div class="form-check option-card">
+                    <input class="form-check-input" type="radio" name="q1" id="q1-option-cap" value="cap">
+                    <label class="form-check-label" for="q1-option-cap">הכּוֹבַע – פורש מטרייה מעל הקרקע כדי לקלוט קרני שמש</label>
+                  </div>
+                  <div class="form-check option-card">
+                    <input class="form-check-input" type="radio" name="q1" id="q1-option-spores" value="spores">
+                    <label class="form-check-label" for="q1-option-spores">הנְבָגִים – גרגירים זעירים שעפים ברוח מעל העצים</label>
+                  </div>
+                </div>
+              </div>
+              <p class="invalid-feedback mt-2" id="q1-error" hidden></p>
+              <div class="feedback-box" id="q1-feedback" hidden></div>
+            </fieldset>
+
+            <!-- B. Question 2: fill the blanks from a word bank (shared by both routes) -->
+            <fieldset class="field-group" id="q2-group" aria-describedby="q2-instructions q2-keyboard-hint q2-error">
+              <legend class="form-legend">
+                <h3 class="quiz-question__title">שאלה 2</h3>
+                <span class="text-body-l">השלימו את מחזור החיים של הפִּטְרִיָּה</span>
+              </legend>
+              <p id="q2-instructions">גררו כל מילה מהמאגר אל החלל המתאים במשפט – או לחצו על חלל כדי לסמן אותו כפעיל, ואז לחצו על מילה במאגר כדי לשבץ אותה בו. לחיצה על חלל מלא מחזירה את המילה למאגר.</p>
+              <p class="form-text" id="q2-keyboard-hint">במקלדת: עברו עם Tab לחלל ולחצו Enter כדי לסמן אותו, עברו למילה במאגר ולחצו Enter כדי לשבץ אותה.</p>
+
+              <ol class="word-sentences">
+                <li>קורים דקיקים גדלים מתחת לאדמה ויוצרים <button type="button" class="word-slot" id="word-slot-0" data-slot-index="0" aria-pressed="false"><span class="word-slot__text"></span></button>.</li>
+                <li>אחרי הגשם צומחים מעל האדמה <button type="button" class="word-slot" id="word-slot-1" data-slot-index="1" aria-pressed="false"><span class="word-slot__text"></span></button> שיוצרים את גוף הפרי.</li>
+                <li>מתחת לכּוֹבַע משתחררים <button type="button" class="word-slot" id="word-slot-2" data-slot-index="2" aria-pressed="false"><span class="word-slot__text"></span></button> זעירים שעפים ברוח ומתחילים פִּטְרִיָּה חדשה.</li>
+              </ol>
+
+              <div class="word-bank" id="word-bank" role="group" aria-labelledby="word-bank-title">
+                <p class="word-bank__title" id="word-bank-title">מאגר המילים</p>
+                <div class="row g-3">
+                  <div class="col-6 col-md-3">
+                    <button type="button" class="btn btn-candy btn-candy--game word-chip w-100" data-word="תַּפְטִיר" aria-disabled="false">תַּפְטִיר</button>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <button type="button" class="btn btn-candy btn-candy--game word-chip w-100" data-word="רֶגֶל וכּוֹבַע" aria-disabled="false">רֶגֶל וכּוֹבַע</button>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <button type="button" class="btn btn-candy btn-candy--game word-chip w-100" data-word="נְבָגִים" aria-disabled="false">נְבָגִים</button>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <button type="button" class="btn btn-candy btn-candy--game word-chip w-100" data-word="עָלִים" aria-disabled="false">עָלִים</button>
+                  </div>
+                </div>
+              </div>
+              <p class="visually-hidden" id="word-bank-status" aria-live="polite"></p>
+              <p class="invalid-feedback mt-2" id="q2-error" hidden></p>
+              <div class="feedback-box" id="q2-feedback" hidden></div>
+            </fieldset>
+
+            <div class="quiz-actions">
+              <button type="submit" class="btn btn-candy" id="quiz-check">
+                <span>בדיקת תשובות</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-prize"></use></svg>
+              </button>
+              <!-- Enabled by main.js after a check with every field filled -->
+              <button type="button" class="btn btn-candy btn-candy--secondary" id="quiz-submit" aria-describedby="submit-status" disabled>
+                <span>הגשה</span>
+              </button>
+            </div>
+            <p class="submit-status" id="submit-status" role="status">קודם בודקים את התשובות, ואז אפשר להגיש.</p>
+
+            <div class="quiz-result" id="quiz-result"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Shared discovery wall – embedded Padlet board (lilac mist) -->
+    <section id="discovery-wall" class="section section--lilac" aria-labelledby="wall-title" tabindex="-1">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="section-header">
+              <h2 id="wall-title">קיר התגליות והיצירות</h2>
+              <p class="section-lead">קיר משותף לכל המבקרים – בחווה ובבית. כאן מעלים צילומים וציורים של פטריות ורואים בזמן אמת את היצירות של כולם.</p>
+            </div>
+            <p class="wall-instruction text-body-l" id="wall-instruction" hidden></p>
+
+            <div class="padlet-frame">
+              <iframe class="padlet-embed w-100" src="https://padlet.com/embed/s0263lxc3gj47n8u7u5b" title="קיר התגליות והיצירות של מבקרי המחילה" loading="lazy" allow="camera;microphone;geolocation;display-capture;clipboard-write"></iframe>
+            </div>
+
+            <p class="wall-fallback">
+              <a href="https://padlet.com/embed/s0263lxc3gj47n8u7u5b" target="_blank" rel="noopener noreferrer" class="btn btn-candy btn-candy--secondary">
+                <span>פתיחת קיר התגליות בחלון חדש</span>
+                <span class="visually-hidden">(נפתח בכרטיסייה חדשה)</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer (soil sand + soil & leaves) ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <a class="brand-logo mb-3" href="#hero-intro">
+            <svg class="brand-logo__mark" aria-hidden="true" focusable="false"><use href="#icon-logo"></use></svg>
+            <span>המחילה</span>
+          </a>
+          <p>המחילה היא מרכז הלמידה של חוות הפטריות. כאן ילדים ומשפחות חוקרים איך פִּטְרִיָּה גדלה – מהתַּפְטִיר שמתחת לאדמה ועד הנְבָגִים שעפים ברוח.</p>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <h2 class="footer-heading">בעמוד הזה</h2>
+          <ul class="footer-links">
+            <li><a href="#hero-intro">היכרות</a></li>
+            <li><a href="#interactive-section">חלקי הפִּטְרִיָּה</a></li>
+            <li><a href="#tour-section">הסיור בחווה</a></li>
+            <li><a href="#quiz-section">חידון סיכום</a></li>
+            <li><a href="#discovery-wall">קיר התגליות</a></li>
+          </ul>
+        </div>
+
+        <!-- Credits: fonts, libraries, external services and AI use -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <h2 class="footer-heading" id="credits-title">קרדיטים</h2>
+          <ul class="footer-credits" aria-labelledby="credits-title">
+            <li>גופן הכותרות: "Choco" מאת מאיר סדן, זמין ב-<a href="https://oketz.com/fonts/choco.html" target="_blank" rel="noopener noreferrer">oketz.com<span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>, ברישיון <a href="https://creativecommons.org/licenses/by-nd-nc/1.0/" target="_blank" rel="noopener noreferrer">CC BY-ND-NC 1.0<span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</li>
+            <li>גופן הטקסט: Rubik מ-<a href="https://fonts.google.com/specimen/Rubik" target="_blank" rel="noopener noreferrer">Google Fonts<span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>, ברישיון SIL Open Font License 1.1.</li>
+            <li>עיצוב ופריסה: <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap 5.3.3<span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>, ברישיון MIT.</li>
+            <li>חיבור למערכת הלמידה: <a href="https://github.com/pipwerks/scorm-api-wrapper" target="_blank" rel="noopener noreferrer">SCORM API Wrapper<span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a> מאת Philip Hutchison (pipwerks), ברישיון MIT.</li>
+            <li>קיר התגליות: <a href="https://padlet.com/" target="_blank" rel="noopener noreferrer">Padlet<span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</li>
+            <li>התמונות והסרטונים הקצרים בסיור נוצרו בעזרת Gemini.</li>
+            <li>האתר פותח בעזרת Claude Code.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <p>© 2026 המחילה – חוות הפטריות. כל הזכויות שמורות.</p>
+        <button type="button" class="link-button" data-bs-toggle="modal" data-bs-target="#accessibility-modal">הצהרת נגישות</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom icon bar -->
+  <nav class="bottom-bar fixed-bottom d-md-none" aria-label="ניווט מהיר">
+    <ul class="bottom-bar__list">
+      <li>
+        <a class="bottom-bar__link" href="#hero-intro" data-nav-link>
+          <svg class="icon icon-32" aria-hidden="true" focusable="false"><use href="#icon-home"></use></svg>
+          <span>היכרות</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-bar__link" href="#interactive-section" data-nav-link>
+          <svg class="icon icon-32" aria-hidden="true" focusable="false"><use href="#icon-explore"></use></svg>
+          <span>חלקים</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-bar__link" href="#tour-section" data-nav-link>
+          <svg class="icon icon-32" aria-hidden="true" focusable="false"><use href="#icon-barn"></use></svg>
+          <span>סיור</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-bar__link" href="#quiz-section" data-nav-link>
+          <svg class="icon icon-32" aria-hidden="true" focusable="false"><use href="#icon-prize"></use></svg>
+          <span>חידון</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-bar__link" href="#discovery-wall" data-nav-link>
+          <svg class="icon icon-32" aria-hidden="true" focusable="false"><use href="#icon-nature"></use></svg>
+          <span>קיר</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Accessibility statement modal -->
+  <div class="modal fade" id="accessibility-modal" tabindex="-1" aria-labelledby="accessibility-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h3" id="accessibility-modal-title">הצהרת נגישות</h2>
+          <button type="button" class="btn-close modal-close-corner" data-bs-dismiss="modal" aria-label="סגירה"></button>
+        </div>
+        <div class="modal-body">
+          <p>אנחנו במחילה רוצים שכל ילד וכל משפחה יוכלו ללמוד וליהנות מהאתר. האתר נבנה לפי תקן WCAG 2.1 ברמה AA.</p>
+          <ul>
+            <li>אפשר להשתמש באתר כולו בעזרת המקלדת בלבד (Tab, Enter ורווח).</li>
+            <li>לכל פעולת גרירה באתר יש גם חלופה בלחיצה או במקלדת.</li>
+            <li>האתר מותאם לקוראי מסך ולכל גודלי המסכים.</li>
+            <li>כפתור "אאא" בסרגל העליון מגדיל את הטקסט ואת כל רכיבי האתר: רגיל, בינוני (150%) וגדול (200%). הבחירה נשמרת לביקור הבא.</li>
+            <li>כפתור "עצירת אנימציות" בסרגל העליון עוצר את כל התנועה באתר, כולל הסרטונים הקצרים בסיור. מי שהגדיר במכשיר "הפחתת תנועה" יקבל את האתר כשהתנועה כבר עצורה.</li>
+            <li>לכל סרטון קצר בסיור יש כפתור משלו לעצירה ולהפעלה.</li>
+            <li>למילים מודגשות (כמו תַּפְטִיר ונְבָגִים) יש הסבר קצר שנפתח בריחוף, בהקשה או במקלדת, ונסגר במקש Esc.</li>
+            <li>לכל תמונה יש תיאור חלופי לקוראי מסך.</li>
+            <li>הצבעים נבחרו כך שיהיה ניגוד ברור בין הטקסט לרקע, ומידע אף פעם לא מועבר רק בצבע.</li>
+          </ul>
+          <h3 class="h5">רכיב חיצוני</h3>
+          <p>קיר התגליות מוטמע מאתר Padlet, ואין לנו שליטה על הנגישות שלו. אם קשה להשתמש בו בתוך העמוד, אפשר לפתוח אותו בחלון חדש בכפתור שמתחתיו, או לשלוח את היצירה למורה או לצוות החווה.</p>
+          <p class="mb-0">נתקלתם בבעיה? ספרו על כך למורה או לצוות החווה.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <!-- SCORM wrapper (pipwerks) must load before main.js -->
+  <script src="js/SCORM_API_wrapper.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2890 @@
+/* ==========================================================================
+   Mehila – Mushroom Farm | Custom stylesheet (Design Guidelines V2)
+   Built on top of Bootstrap 5.3 RTL. Mobile-first.
+   Sections:
+   1. Fonts
+   2. Design tokens
+   3. Base & typography
+   4. Bootstrap overrides
+   5. Utilities & focus
+   6. Components (buttons, icons, cards, badges, notice, bubbles, forms)
+   7. Layout (navbar, bottom bar, footer)
+   8. Sections & textures
+   9. Section: hero
+   10. Section: mushroom explorer
+   11. Section: tour (mode choice + stations)
+   12. Section: quiz
+   13. Section: discovery wall (Padlet)
+   14. Animations
+   15. Responsive breakpoints
+   16. Reduced motion, paused animations & forced colors
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Fonts – Choco (regular + bold) for headings and buttons, Rubik for text
+   ========================================================================== */
+@font-face {
+  font-family: "Choco";
+  src: url("../assets/fonts/choco-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Choco";
+  src: url("../assets/fonts/choco-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ==========================================================================
+   2. Design tokens
+   ========================================================================== */
+:root {
+  /* Palette V2 – action */
+  --color-bark: #5A3825;          /* The only action colour: primary buttons, links */
+  --color-bark-hover: #714A33;
+  --color-bark-dark: #3F2618;     /* Pressed state, button shadow */
+
+  /* Palette V2 – forest & earth */
+  --color-forest: #3E6B3A;        /* Section headings, numbering, success text */
+  --color-moss: #5E8C4A;          /* Nature, success accents (decorative) */
+  --color-sage: #A9BC8F;          /* Textures, illustration lines */
+  --color-cocoa: #7B4A2D;         /* Secondary colour: frames, secondary button */
+  --color-chocolate: #3A2318;     /* Main text */
+  --color-spore-grey: #B8ADA0;    /* Dividers, disabled */
+
+  /* Palette V2 – secondary accents */
+  --color-lilac: #A88BC4;
+  --color-dusty-rose: #E3A6A0;
+  --color-gold: #F4C542;          /* Highlights: prizes, stars, games */
+  --color-gold-dark: #C9971C;
+
+  /* Palette V2 – backgrounds */
+  --color-soil-sand: #F1E4CC;     /* Site base background */
+  --color-stem-cream: #FBF1DE;    /* Section background, inner cards */
+  --color-sage-mist: #E9EEDD;     /* Alternating section background */
+  --color-lilac-mist: #EFE7F4;    /* Alternating section background, "did you know" */
+  --color-white: #FFFFFF;
+
+  /* Illustration only – never on a clickable element */
+  --color-amanita-red: #D7392B;
+
+  /* Status colours (errors are the only place red appears in the UI) */
+  --color-error: #A82A1F;         /* 6.96:1 on white */
+  --color-error-bg: #FFF4F2;
+  --color-success: var(--color-forest);
+  --color-success-bg: #EEF4E9;
+  --color-partial-bg: #FDF0C7;
+
+  /* Typography */
+  --font-heading: "Choco", "Rubik", system-ui, sans-serif;
+  --font-body: "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* Type scale – mobile values, raised at breakpoints (rem, so text zoom works) */
+  --fs-h1: 2rem;          /* 32px */
+  --fs-h2: 1.625rem;      /* 26px */
+  --fs-h3: 1.25rem;       /* 20px */
+  --fs-h4: 1.125rem;      /* 18px */
+  --fs-body-l: 1.125rem;  /* 18px */
+  --fs-body: 1rem;        /* 16px */
+  --fs-button: 1.125rem;  /* 18px */
+  --fs-caption: 0.875rem; /* 14px */
+
+  --lh-h1: 1.2;
+  --lh-h2: 1.2;
+  --lh-h3: 1.3;
+  --lh-body: 1.5;         /* Never below 1.5, so niqqud is not cut */
+  --lh-button: 1.2;
+  --lh-caption: 1.5;
+  --measure: 60ch;
+
+  /* Spacing – multiples of 8 (4 for small details) */
+  --space-s: 0.25rem;   /* 4px */
+  --space-m: 0.5rem;    /* 8px */
+  --space-l: 1rem;      /* 16px */
+  --space-xl: 1.5rem;   /* 24px */
+  --space-2xl: 2rem;    /* 32px */
+  --space-3xl: 3rem;    /* 48px */
+  --space-4xl: 4rem;    /* 64px */
+
+  /* Radii */
+  --radius-input: 12px;
+  --radius-card: 24px;
+  --radius-section: 32px;
+  --radius-pill: 999px;
+
+  /* Borders */
+  --border-width: 3px;
+  --border-thin: 2px;
+  --border-strong: var(--border-width) solid var(--color-cocoa);
+
+  /* Shadows */
+  --shadow-btn: 6px;
+  --shadow-btn-hover: 8px;
+  --shadow-card: 0 6px 0 rgba(90, 56, 37, 0.14);
+  --shadow-nav: 0 4px 0 rgba(90, 56, 37, 0.12);
+
+  /* Interaction */
+  --tap-min: 3rem;          /* 48px */
+  --btn-min-height: 3.25rem; /* 52px */
+  --btn-padding-x: 2rem;
+  --focus-color: var(--color-chocolate);
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* Layout */
+  --container-max: 75rem;   /* 1200px; grows with the text size */
+  --gutter-page: 20px;
+  --navbar-height: 72px;
+  --bottom-bar-height: 72px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-reveal: 700ms;
+  --ease-soft: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Pressable cards and buttons: move, shadow and color together */
+  --transition-press:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) ease;
+
+  /* Vector textures from the design sheet (07 · טקסטורות וקטוריות), 1.5px line */
+  --texture-gills: url("../assets/textures/gills.svg");
+  --texture-mycelium: url("../assets/textures/mycelium.svg");
+  --texture-cap-dots: url("../assets/textures/cap-dots.svg");
+  --texture-soil-leaves: url("../assets/textures/soil-leaves.svg");
+
+  /* Bootstrap variable mapping */
+  --bs-body-bg: var(--color-soil-sand);
+  --bs-body-color: var(--color-chocolate);
+  --bs-body-color-rgb: 58, 35, 24;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--fs-body);
+  --bs-body-line-height: var(--lh-body);
+  --bs-heading-color: var(--color-forest);
+  --bs-emphasis-color: var(--color-chocolate);
+  --bs-secondary-color: var(--color-chocolate);
+  --bs-link-color: var(--color-bark);
+  --bs-link-color-rgb: 90, 56, 37;
+  --bs-link-hover-color: var(--color-bark-hover);
+  --bs-link-hover-color-rgb: 113, 74, 51;
+  --bs-border-color: var(--color-cocoa);
+  --bs-border-radius: var(--radius-input);
+  --bs-border-radius-lg: var(--radius-card);
+  --bs-border-radius-xl: var(--radius-section);
+  --bs-border-radius-pill: var(--radius-pill);
+  --bs-focus-ring-color: rgba(58, 35, 24, 0.5);
+  --bs-form-invalid-color: var(--color-error);
+  --bs-form-invalid-border-color: var(--color-error);
+  --bs-form-valid-color: var(--color-success);
+  --bs-form-valid-border-color: var(--color-success);
+}
+
+
+/* ==========================================================================
+   3. Base & typography
+   ========================================================================== */
+html {
+  scroll-padding-top: calc(var(--navbar-space, var(--navbar-height)) + var(--space-l));
+}
+
+body {
+  background-color: var(--color-soil-sand);
+  color: var(--color-chocolate);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: start;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  padding-top: var(--navbar-space, var(--navbar-height)); /* Room for the fixed navbar */
+  padding-bottom: var(--bottom-bar-space, calc(var(--bottom-bar-height) + env(safe-area-inset-bottom, 0px)));
+}
+
+h1, h2, h3, .h1, .h2, .h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-regular);
+  margin-bottom: var(--space-l);
+  text-wrap: balance;
+}
+
+/* Page title and section titles: Choco Bold */
+h1, .h1, h2, .h2 {
+  font-weight: var(--fw-bold);
+}
+
+/* Hierarchy (V2 section 8): page title bark brown, section titles forest green */
+h1, .h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  color: var(--color-bark);
+}
+
+h2, .h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  color: var(--color-forest);
+}
+
+h3, .h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  color: var(--color-bark);
+}
+
+h4, .h4 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-h3);
+  color: var(--color-chocolate);
+}
+
+p {
+  max-width: var(--measure);
+}
+
+.text-body-l {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body);
+}
+
+.text-caption {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-caption);
+}
+
+/* Key terms (תַּפְטִיר, נְבָגִים, דפים, רֶגֶל וכּוֹבַע): one look across the site.
+   Each one is a button that opens a short explanation (main.js, initKeyTerms). */
+.term {
+  display: inline;
+  margin: 0;
+  padding: 0 0.2em;
+  border: 0;
+  border-bottom: 2px dotted var(--color-chocolate);
+  border-radius: 0.35em 0.35em 0 0;
+  background: var(--color-lilac-mist);
+  color: var(--color-chocolate);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  line-height: inherit;
+  cursor: help;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.term:hover,
+.term[aria-expanded="true"] {
+  background: var(--color-lilac);
+}
+
+.term-tooltip {
+  position: fixed;
+  z-index: 1080;
+  max-width: min(17.5rem, calc(100vw - 16px));
+  padding: var(--space-m) var(--space-l);
+  border-radius: 12px;
+  background: var(--color-chocolate);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  box-shadow: 0 6px 16px rgba(58, 35, 24, 0.25);
+}
+
+.term-tooltip[hidden] {
+  display: none;
+}
+
+.term-tooltip strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--color-sun-cream, #FDF0C7);
+}
+
+a {
+  color: var(--color-bark);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+a:hover {
+  color: var(--color-bark-hover);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Illustrations and photos that fill their frame */
+.explorer-stage svg,
+.sim__stage svg,
+.farm-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+em, i {
+  font-style: normal; /* Brand rule: no italics */
+}
+
+
+/* ==========================================================================
+   4. Bootstrap overrides
+   ========================================================================== */
+.container {
+  --bs-gutter-x: calc(var(--gutter-page) * 2);
+}
+
+.modal {
+  --bs-modal-border-radius: var(--radius-section);
+  --bs-modal-inner-border-radius: calc(var(--radius-section) - 3px);
+  --bs-modal-border-color: var(--color-cocoa);
+  --bs-modal-border-width: var(--border-width);
+  --bs-modal-bg: var(--color-white);
+  --bs-modal-padding: var(--space-xl);
+  --bs-modal-header-padding: var(--space-xl);
+}
+
+.modal-title {
+  margin-bottom: 0;
+}
+
+.modal-header {
+  position: relative;
+  padding-inline-end: calc(var(--tap-min) + var(--space-xl));
+}
+
+/* Close (X) pinned to the top-left corner of the dialog */
+.modal-close-corner {
+  position: absolute;
+  top: var(--space-m);
+  left: var(--space-m);
+  margin: 0;
+}
+
+.btn-close {
+  --bs-btn-close-opacity: 1;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  background-size: 1rem;
+}
+
+.progress {
+  --bs-progress-height: 1rem;
+  --bs-progress-bg: var(--color-white);
+  --bs-progress-border-radius: var(--radius-pill);
+  --bs-progress-bar-bg: var(--color-forest);
+  border: var(--border-thin) solid var(--color-cocoa);
+}
+
+.progress-bar {
+  transition: width var(--duration-reveal) var(--ease-out);
+}
+
+/* Width driven by data-value, so no inline style is needed */
+.progress[data-value="0"] .progress-bar { width: 0; }
+.progress[data-value="1"] .progress-bar { width: 25%; }
+.progress[data-value="2"] .progress-bar { width: 50%; }
+.progress[data-value="3"] .progress-bar { width: 75%; }
+.progress[data-value="4"] .progress-bar { width: 100%; }
+
+.progress[data-max="3"][data-value="1"] .progress-bar { width: 33.333%; }
+.progress[data-max="3"][data-value="2"] .progress-bar { width: 66.666%; }
+.progress[data-max="3"][data-value="3"] .progress-bar { width: 100%; }
+
+
+/* ==========================================================================
+   5. Utilities & focus
+   ========================================================================== */
+
+/* Visible, high-contrast focus ring for every interactive element */
+:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.btn-close:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+  box-shadow: none;
+}
+
+/* Programmatic focus targets (sections, main, headings) should not draw a ring */
+main:focus,
+section[tabindex="-1"]:focus,
+[data-focus-target]:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-l);
+  top: var(--space-l);
+  z-index: 2000;
+  padding: var(--space-m) var(--space-xl);
+  background: var(--color-chocolate);
+  color: var(--color-stem-cream);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  --focus-color: var(--color-gold);
+  color: var(--color-stem-cream);
+}
+
+.section-lead {
+  font-size: var(--fs-body-l);
+}
+
+
+/* ==========================================================================
+   6. Components
+   ========================================================================== */
+
+/* ---------- 6.1 Candy buttons ---------- */
+/* Pill shape, solid bottom shadow; on press the shadow disappears and the
+   button "sinks". No fixed height: the button grows with the text (200% zoom). */
+.btn-candy {
+  --candy-bg: var(--color-bark);
+  --candy-bg-hover: var(--color-bark-hover);
+  --candy-bg-active: var(--color-bark-dark);
+  --candy-color: var(--color-white);
+  --candy-shadow: var(--color-bark-dark);
+  --candy-border: transparent;
+
+  --bs-btn-padding-x: var(--btn-padding-x);
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-font-family: var(--font-heading);
+  --bs-btn-font-size: var(--fs-button);
+  --bs-btn-font-weight: var(--fw-bold);
+  --bs-btn-line-height: var(--lh-button);
+  --bs-btn-border-width: var(--border-width);
+  --bs-btn-border-radius: var(--radius-pill);
+  --bs-btn-bg: var(--candy-bg);
+  --bs-btn-color: var(--candy-color);
+  --bs-btn-border-color: var(--candy-border);
+  --bs-btn-hover-bg: var(--candy-bg-hover);
+  --bs-btn-hover-color: var(--candy-color);
+  --bs-btn-hover-border-color: var(--candy-border);
+  --bs-btn-active-bg: var(--candy-bg-active);
+  --bs-btn-active-color: var(--candy-color);
+  --bs-btn-active-border-color: var(--candy-border);
+  --bs-btn-disabled-bg: var(--color-spore-grey);
+  --bs-btn-disabled-color: var(--color-chocolate);
+  --bs-btn-disabled-border-color: var(--color-spore-grey);
+  --bs-btn-disabled-opacity: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-m);
+  min-height: var(--btn-min-height);
+  min-width: var(--tap-min);
+  margin-bottom: var(--shadow-btn); /* Reserve room for the solid shadow */
+  box-shadow: 0 var(--shadow-btn) 0 var(--candy-shadow);
+  text-align: center;
+  transition: var(--transition-press);
+}
+
+.btn-candy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 var(--shadow-btn-hover) 0 var(--candy-shadow);
+}
+
+.btn-candy:active,
+.btn-candy.active {
+  transform: translateY(var(--shadow-btn));
+  box-shadow: none;
+}
+
+.btn-candy:focus-visible {
+  box-shadow: 0 var(--shadow-btn) 0 var(--candy-shadow);
+}
+
+.btn-candy:disabled,
+.btn-candy.disabled {
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Secondary: white with a cocoa frame */
+.btn-candy--secondary {
+  --candy-bg: var(--color-white);
+  --candy-bg-hover: var(--color-stem-cream);
+  --candy-bg-active: var(--color-soil-sand);
+  --candy-color: var(--color-cocoa);
+  --candy-shadow: var(--color-cocoa);
+  --candy-border: var(--color-cocoa);
+}
+
+/* Game / prize buttons: golden */
+.btn-candy--game {
+  --candy-bg: var(--color-gold);
+  --candy-bg-hover: #F7D263;
+  --candy-bg-active: #E8B92F;
+  --candy-color: var(--color-chocolate);
+  --candy-shadow: var(--color-gold-dark);
+}
+
+.btn-candy--sm {
+  --btn-min-height: var(--tap-min);
+  --btn-padding-x: var(--space-xl);
+  --bs-btn-padding-y: 0.5rem;
+  --bs-btn-font-size: var(--fs-body);
+}
+
+/* ---------- 6.2 Sticker icons ---------- */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  vertical-align: middle;
+}
+
+.icon-32 { width: 2rem; height: 2rem; }
+.icon-64 { width: 4rem; height: 4rem; }
+
+.btn .icon {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+/* ---------- 6.3 Cards & panels ---------- */
+.card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: var(--radius-card);
+  --bs-card-inner-border-radius: var(--radius-card);
+  --bs-card-bg: var(--color-white);
+  --bs-card-spacer-x: var(--space-xl);
+  --bs-card-spacer-y: var(--space-xl);
+  --bs-card-title-color: var(--color-chocolate);
+  box-shadow: var(--shadow-card);
+}
+
+.section-panel {
+  position: relative;
+  z-index: 1; /* Above the section texture */
+  background: var(--color-white);
+  border-radius: var(--radius-section);
+  padding: var(--space-xl) var(--space-l);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 6.4 Feedback badges (never colour alone: symbol + text) ---------- */
+.feedback-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-caption);
+}
+
+.feedback-badge--success {
+  background: var(--color-success);
+  color: var(--color-white);
+}
+
+.feedback-badge--partial {
+  background: var(--color-gold);
+  color: var(--color-chocolate);
+}
+
+.feedback-badge--error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: var(--border-thin) solid var(--color-dusty-rose);
+}
+
+.feedback-box {
+  margin-top: var(--space-l);
+  padding: var(--space-l);
+  border-radius: var(--radius-card);
+  background: var(--color-stem-cream);
+}
+
+.feedback-box p {
+  margin: var(--space-m) 0 0;
+}
+
+/* ---------- 6.5 Notice (V2 section 8): golden, thick bark stripe, "!" icon ---------- */
+.site-notice {
+  position: relative;
+  z-index: 2;
+  background: var(--color-soil-sand);
+  padding-top: var(--space-l);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-l);
+  margin: 0;
+  padding: var(--space-l) var(--space-xl);
+  background: var(--color-gold);
+  color: var(--color-chocolate);
+  border-inline-start: 10px solid var(--color-bark); /* Right side in RTL */
+  border-radius: var(--radius-input);
+}
+
+.notice__icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-bark);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.notice__title {
+  margin: 0 0 var(--space-s);
+  font-size: var(--fs-body-l);
+  font-weight: var(--fw-bold);
+}
+
+.notice__text {
+  margin: 0;
+  max-width: none;
+}
+
+/* ---------- 6.6 Speech bubble with Petri, the guide character ---------- */
+.bubble {
+  margin: 0;
+}
+
+/* A plain message box: no avatar and no speech tail */
+.bubble__body {
+  padding: var(--space-l);
+  background: var(--color-white);
+  border: var(--border-thin) solid var(--color-cocoa);
+  border-radius: 8px;
+}
+
+.bubble__body p {
+  margin: 0;
+}
+
+.bubble--success .bubble__body {
+  background: var(--color-success-bg);
+  border-color: var(--color-moss);
+}
+
+.bubble--warm .bubble__body {
+  background: var(--color-partial-bg);
+  border-color: var(--color-gold-dark);
+}
+
+/* ---------- 6.7 Completion alert ---------- */
+.done-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: var(--space-l) var(--space-xl);
+  background: var(--color-success-bg);
+  border: var(--border-thin) solid var(--color-moss);
+  border-radius: var(--radius-card);
+  font-weight: var(--fw-bold);
+  color: var(--color-chocolate);
+}
+
+.done-alert p {
+  margin: 0;
+  flex: 1 1 8rem;
+}
+
+.done-alert__check {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-forest);
+  color: var(--color-white);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.done-alert--festive {
+  background: var(--color-partial-bg);
+  border: var(--border-width) solid var(--color-gold-dark);
+}
+
+/* ---------- 6.8 Forms ---------- */
+.form-label,
+.form-legend {
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-m);
+}
+
+.form-legend {
+  font-size: var(--fs-body);
+  float: none;
+  width: 100%;
+}
+
+.form-control,
+.form-select {
+  min-height: var(--tap-min);
+  padding: var(--space-m) var(--space-l);
+  font-size: var(--fs-body);
+  color: var(--color-chocolate);
+  background-color: var(--color-white);
+  border: var(--border-thin) solid var(--color-cocoa);
+  border-radius: var(--radius-input);
+}
+
+.form-select {
+  padding-inline-start: var(--space-l);
+  padding-inline-end: var(--space-3xl);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-chocolate);
+  box-shadow: none;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--color-error);
+  border-width: var(--border-width);
+  background-color: var(--color-error-bg);
+}
+
+.form-text {
+  color: var(--color-chocolate);
+  font-size: var(--fs-caption);
+}
+
+.invalid-feedback {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  color: var(--color-error);
+}
+
+.invalid-feedback:not([hidden]) {
+  display: block;
+}
+
+.invalid-feedback::before {
+  content: "⚠ ";
+}
+
+.form-check-input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0;
+  border: var(--border-thin) solid var(--color-cocoa);
+  flex-shrink: 0;
+}
+
+.form-check-input:checked,
+.form-check-input[type="radio"]:checked {
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+  background-color: var(--color-bark);
+  border-color: var(--color-bark);
+}
+
+.form-check-input:focus {
+  box-shadow: none;
+  border-color: var(--color-chocolate);
+}
+
+/* Fieldset-level invalid state (radio groups, word slots) */
+.field-group {
+  min-width: 0;
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid transparent;
+  padding: var(--space-l);
+  margin: 0 calc(var(--space-l) * -1) var(--space-xl);
+}
+
+.field-group.is-invalid {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+
+/* ==========================================================================
+   7. Layout
+   ========================================================================== */
+
+/* ---------- 7.1 Navbar ---------- */
+.site-navbar {
+  --bs-navbar-padding-y: var(--space-m);
+  --bs-navbar-color: var(--color-chocolate);
+  --bs-navbar-hover-color: var(--color-bark);
+  --bs-navbar-active-color: var(--color-bark);
+  --bs-navbar-toggler-border-color: var(--color-cocoa);
+  --bs-navbar-toggler-border-radius: var(--radius-pill);
+  --bs-navbar-toggler-padding-x: var(--space-m);
+  --bs-navbar-toggler-padding-y: var(--space-m);
+  --bs-navbar-brand-font-size: 1.25em;
+  --bs-nav-link-font-size: 1em;
+  --bs-navbar-toggler-font-size: 1.25em;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%233A2318' stroke-linecap='round' stroke-width='3' d='M5 8h20M5 15h20M5 22h20'/%3e%3c/svg%3e");
+  background: var(--color-white);
+  box-shadow: var(--shadow-nav);
+  min-height: 4.5em;
+  /* Grows with the text size, but never wider than one row on the screen */
+  font-size: min(1rem, calc((100vw - 40px) / 17.5));
+}
+
+/* Both bars are sized in em from their own font-size: it follows the text size
+   (1rem) but never gets bigger than what fits in one row on the screen */
+.site-navbar,
+.bottom-bar {
+  --tap-min: 3em;
+  --space-s: 0.25em;
+  --space-m: 0.5em;
+  --space-l: 1em;
+  --space-xl: 1.5em;
+  --fs-body: 1em;
+  --fs-caption: 0.875em;
+  --fs-h3: 1.25em;
+}
+
+.site-navbar .icon,
+.bottom-bar .icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+/* Keep a long open mobile menu scrollable inside the fixed bar */
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-collapse {
+    max-height: calc(100vh - var(--navbar-space, var(--navbar-height)) - var(--bottom-bar-space, var(--bottom-bar-height)));
+    overflow-y: auto;
+  }
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-height: var(--tap-min);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  color: var(--color-bark);
+  text-decoration: none;
+}
+
+.brand-logo:hover {
+  color: var(--color-bark-hover);
+}
+
+.brand-logo__mark {
+  width: 2.75em;
+  height: 2.75em;
+}
+
+.navbar-toggler {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-width: var(--border-width);
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.site-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-height: var(--tap-min);
+  padding: var(--space-m) var(--space-l);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-pill);
+}
+
+.site-nav .nav-link .icon {
+  width: 2em;
+  height: 2em;
+}
+
+.site-nav .nav-link[aria-current] {
+  background: var(--color-sage-mist);
+  color: var(--color-chocolate);
+  font-weight: var(--fw-bold);
+}
+
+/* Navbar controls ("עצירת אנימציות" and "אאא"): the same white pill */
+.motion-toggle,
+.text-size-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: var(--space-s) var(--space-l);
+  background: var(--color-white);
+  color: var(--color-cocoa);
+  border: var(--border-thin) solid var(--color-cocoa);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+}
+
+.motion-toggle {
+  gap: var(--space-s);
+}
+
+/* Small label on the label only, so the button keeps its full touch size */
+.motion-toggle span {
+  font-size: var(--fs-caption);
+}
+
+.motion-toggle[aria-pressed="true"] {
+  background: var(--color-bark);
+  border-color: var(--color-bark);
+  color: var(--color-white);
+}
+
+.motion-toggle__icon--play,
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon--pause {
+  display: none;
+}
+
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon--play {
+  display: inline-block;
+}
+
+/* Text size button "אאא": the active size gets the strong color */
+.text-size-toggle {
+  justify-content: center;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.text-size-toggle__letters {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.125em;
+}
+
+.text-size-toggle__letters span:nth-child(1) { font-size: 0.875em; }
+.text-size-toggle__letters span:nth-child(2) { font-size: 1.125em; }
+.text-size-toggle__letters span:nth-child(3) { font-size: 1.375em; }
+
+.text-size-toggle__letters span {
+  opacity: 0.45;
+}
+
+html:not([data-text-size]) .text-size-toggle__letters span:nth-child(1),
+html[data-text-size="1"] .text-size-toggle__letters span:nth-child(2),
+html[data-text-size="2"] .text-size-toggle__letters span:nth-child(3) {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* All sizes are in rem, so the root size scales every text on the page */
+html[data-text-size="1"] { font-size: 150%; }
+html[data-text-size="2"] { font-size: 200%; }
+
+/* Bigger text: the menu opens from the menu button at every width (main.js drops
+   navbar-expand-lg), and below 992px the brand name and the pause label are kept
+   for screen readers only, so the bar stays on one row */
+html[data-text-size] .site-navbar .navbar-collapse {
+  max-height: calc(100vh - var(--navbar-space, var(--navbar-height)) - var(--bottom-bar-space, 0px));
+  overflow-y: auto;
+}
+
+@media (max-width: 991.98px) {
+  html[data-text-size] .brand-logo span,
+  html[data-text-size] .motion-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  html[data-text-size] .motion-toggle {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+/* Bigger text: two columns become one, so the illustrations really grow
+   (up to the width of the screen) and the text has room */
+html[data-text-size] .row > [class*="col-md-6"],
+html[data-text-size] .row > [class*="col-lg-6"],
+html[data-text-size] .row > [class*="col-lg-4"] {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+/* Grid gutters stay at their normal width, so a row never pokes out of the page */
+html[data-text-size] .row {
+  --bs-gutter-x: 24px;
+}
+
+html[data-text-size] .sim,
+html[data-text-size] .farm-step {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-text-size] .explorer-figure,
+html[data-text-size] .sim__stage,
+html[data-text-size] .farm-step .farm-photo {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* ---------- 7.2 Bottom icon bar (mobile only) ---------- */
+.bottom-bar {
+  --bottom-bar-height: 4.5em;
+  font-size: min(1rem, 6.9vw); /* Labels still fit five in a row */
+  height: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--color-white);
+  border-top: var(--border-strong);
+  z-index: 1020;
+}
+
+.bottom-bar__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bottom-bar__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  min-height: var(--tap-min);
+  padding-inline: 2px;
+  color: var(--color-chocolate);
+  font-size: 0.8125em;
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.bottom-bar__link:hover {
+  color: var(--color-chocolate);
+}
+
+.bottom-bar__link[aria-current] {
+  background: var(--color-sage-mist);
+  font-weight: var(--fw-bold);
+}
+
+.bottom-bar__link:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- 7.3 Footer: soil sand + soil & leaves texture ---------- */
+.site-footer {
+  position: relative;
+  padding: var(--space-4xl) 0 var(--space-xl);
+  background: var(--color-soil-sand);
+  border-top: var(--border-thin) solid var(--color-sage);
+  overflow: hidden;
+}
+
+/* Soil & leaves: a repeating pattern over the whole footer, faint enough to read over */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--texture-soil-leaves) repeat top left / 360px 270px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-heading {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  color: var(--color-forest);
+  margin-bottom: var(--space-l);
+}
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--color-bark);
+}
+
+.footer-links a[aria-current="page"] {
+  font-weight: var(--fw-bold);
+}
+
+/* Credits: small text, links stay underlined so they read as links */
+.footer-credits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.footer-credits li + li {
+  margin-top: var(--space-s);
+}
+
+.footer-credits a {
+  color: var(--color-bark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--color-spore-grey);
+  font-size: var(--fs-caption);
+}
+
+.footer-bottom p {
+  max-width: none;
+  margin: 0;
+}
+
+.link-button {
+  padding: 0;
+  min-height: var(--tap-min);
+  background: none;
+  border: 0;
+  color: var(--color-bark);
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+
+/* ==========================================================================
+   8. Sections & textures
+   Each section gets its own background so a new topic is easy to spot.
+   One texture per section, repeated over the whole background at low opacity
+   (10–15%), so text on top keeps its contrast.
+   ========================================================================== */
+.section {
+  position: relative;
+  padding-block: var(--space-3xl);
+  overflow: hidden; /* The texture clips itself at the section edge */
+  overflow: clip;   /* Same clipping, but keeps position: sticky working inside */
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  margin-bottom: var(--space-2xl);
+}
+
+/* Decorative texture layer: a pattern tiled over the whole section */
+.section--textured::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 360px 270px;
+  background-position: top left;
+}
+
+/* Hero: soil sand + gills (cocoa, 20–30%) */
+.section--sand { background: var(--color-soil-sand); }
+
+/* Explorer: lilac mist + cap dots (lilac, 35–50%) */
+.section--lilac { background: var(--color-lilac-mist); }
+
+/* Tour ("how a mushroom grows"): stem cream + mycelium (forest, 25–40%) */
+.section--cream { background: var(--color-stem-cream); }
+
+/* Quiz: sage mist, no texture */
+.section--sage { background: var(--color-sage-mist); }
+
+/* Gills fan from the top edge, like the underside of a cap */
+.texture-gills::before {
+  background-image: var(--texture-gills);
+  opacity: 0.12;
+}
+
+.texture-cap-dots::before {
+  background-image: var(--texture-cap-dots);
+  opacity: 0.15;
+}
+
+.texture-mycelium::before {
+  background-image: var(--texture-mycelium);
+  opacity: 0.13;
+}
+
+
+/* ==========================================================================
+   9. Section: hero
+   ========================================================================== */
+.hero {
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.hero__text p {
+  font-size: var(--fs-body-l);
+}
+
+.hero__cta {
+  width: 100%;
+  margin-top: var(--space-m);
+}
+
+.hero__art {
+  position: relative;
+  max-width: 28.75rem;
+  margin-inline: auto;
+}
+
+.hero__blob {
+  fill: var(--color-stem-cream);
+}
+
+.hero-mushroom {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation:
+    mushroom-grow 1.8s var(--ease-soft) both,
+    mushroom-sway 4s ease-in-out 2s 3;
+}
+
+.hero-sprout {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mushroom-grow 1.4s var(--ease-soft) 0.6s both;
+}
+
+
+/* ==========================================================================
+   10. Section: mushroom explorer
+   ========================================================================== */
+.explorer-figure {
+  margin: 0;
+}
+
+.explorer-stage {
+  position: relative;
+  border-radius: var(--radius-section);
+  overflow: hidden;
+  /* Sky behind the mushroom, so the cream stem stands out from the background */
+  background: linear-gradient(180deg, #BFE0F2 0%, #DCEFF8 70%);
+  border: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+/* Layer silhouette ("darkened") → lit state */
+.mushroom-layer {
+  transition:
+    filter var(--duration-reveal) ease,
+    opacity var(--duration-reveal) ease;
+  filter: brightness(0.22) saturate(0.2);
+}
+
+.mushroom-layer.is-lit {
+  filter: none;
+}
+
+.mushroom-layer.is-lit.is-current {
+  filter: drop-shadow(0 0 6px var(--color-gold)) drop-shadow(0 0 2px var(--color-gold));
+}
+
+#layer-mycelium:not(.is-lit) {
+  opacity: 0.55;
+}
+
+#layer-spores:not(.is-lit) {
+  opacity: 0;
+}
+
+.spore {
+  transform-box: fill-box;
+}
+
+.explorer-stage.spores-active .spore {
+  animation: spore-drift 5s ease-in-out infinite;
+}
+
+.explorer-stage.spores-active .spore:nth-child(2n) { animation-delay: -1.2s; animation-duration: 6s; }
+.explorer-stage.spores-active .spore:nth-child(3n) { animation-delay: -2.6s; animation-duration: 7s; }
+.explorer-stage.spores-active .spore:nth-child(5n) { animation-delay: -3.8s; }
+
+/* Hotspot buttons – positioned in % so they track the responsive SVG */
+/* Gold numbered circles: the dots on the mushroom and the 1–4 buttons in the card */
+.hotspot,
+.part-step {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  background: var(--color-gold);
+  color: var(--color-chocolate);
+  border: var(--border-width) solid var(--color-chocolate);
+  border-radius: 50%;
+  font-weight: var(--fw-bold);
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-l);
+  line-height: 1;
+  box-shadow: 0 4px 0 var(--color-chocolate);
+  transition: background-color var(--duration-base) ease, transform var(--duration-fast) ease;
+}
+
+.hotspot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid var(--color-gold);
+  pointer-events: none;
+}
+
+.hotspot.is-next::after {
+  animation: hotspot-pulse 2s ease-out infinite;
+}
+
+.hotspot:not(:disabled):hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Locked until the previous point was read */
+.hotspot:disabled {
+  background: var(--color-spore-grey);
+  color: var(--color-chocolate);
+  border-color: var(--color-cocoa);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.hotspot:disabled::after {
+  border-color: transparent;
+}
+
+/* The point whose card is open: same yellow, with a strong double ring */
+.hotspot[aria-expanded="true"] {
+  box-shadow: 0 0 0 4px var(--color-white), 0 0 0 7px var(--color-chocolate);
+}
+
+.hotspot:focus-visible {
+  outline-color: var(--color-white);
+  box-shadow: 0 0 0 6px var(--color-chocolate);
+}
+
+.hotspot--1 { left: 26%; top: 84%; }
+.hotspot--2 { left: 50%; top: 66%; }
+.hotspot--3 { left: 33%; top: 22%; }
+.hotspot--4 { left: 74%; top: 48%; }
+
+/* Part card */
+.part-card {
+  height: 100%;
+}
+
+/* Vertical stacks: the explorer card body and the station's control panel */
+.part-card .card-body,
+.sim__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.part-progress__text {
+  margin-bottom: var(--space-m);
+  font-weight: var(--fw-bold);
+}
+
+.part-card__eyebrow {
+  margin-bottom: var(--space-s);
+  color: var(--color-forest);
+}
+
+.part-card__title {
+  margin-bottom: var(--space-m);
+}
+
+.part-card__content p {
+  margin-bottom: var(--space-l);
+}
+
+.part-card__role {
+  padding: var(--space-l);
+  background: var(--color-lilac-mist);
+  border-radius: var(--radius-card);
+}
+
+.part-card__summary {
+  margin: 0;
+  padding: var(--space-l);
+  border-radius: var(--radius-card);
+  background: var(--color-success-bg);
+  font-weight: var(--fw-medium);
+}
+
+.part-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-l);
+  margin-top: auto;
+  padding-top: var(--space-l);
+  border-top: var(--border-thin) dashed var(--color-spore-grey);
+}
+
+.part-nav__steps {
+  display: flex;
+  gap: var(--space-m);
+}
+
+.part-step:disabled {
+  background: var(--color-spore-grey);
+  border-color: var(--color-cocoa);
+  cursor: not-allowed;
+}
+
+.part-step[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--color-white), 0 0 0 6px var(--color-chocolate);
+}
+
+.part-nav__next {
+  flex-grow: 1;
+}
+
+
+/* ==========================================================================
+   11. Section: tour (mode choice + stations)
+   ========================================================================== */
+
+/* ---------- 11.1 Mode choice: two big buttons ---------- */
+/* The mode choice and every station share the same white card */
+.mode-choice,
+.station {
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-xl) var(--space-l);
+  background: var(--color-white);
+  border-radius: var(--radius-section);
+  box-shadow: var(--shadow-card);
+}
+
+.mode-choice__title {
+  margin-bottom: var(--space-s);
+}
+
+.mode-choice__options {
+  display: grid;
+  gap: var(--space-l);
+  margin-top: var(--space-l);
+}
+
+.mode-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  width: 100%;
+  min-height: 5rem;
+  margin-bottom: var(--shadow-btn);
+  padding: var(--space-l) var(--space-xl);
+  background: var(--color-white);
+  color: var(--color-chocolate);
+  border: var(--border-width) solid var(--color-cocoa);
+  border-radius: var(--radius-card);
+  box-shadow: 0 var(--shadow-btn) 0 var(--color-cocoa);
+  text-align: start;
+  transition: var(--transition-press);
+}
+
+.mode-button:hover {
+  background: var(--color-stem-cream);
+  transform: translateY(-2px);
+  box-shadow: 0 var(--shadow-btn-hover) 0 var(--color-cocoa);
+}
+
+.mode-button__icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.mode-button__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.mode-button__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-body-l);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-h3);
+}
+
+.mode-button__desc {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* Selected: bark background + a check mark, so it is not colour alone */
+.mode-button__check {
+  display: none;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-bark);
+  font-weight: var(--fw-bold);
+}
+
+.mode-button[aria-pressed="true"] {
+  background: var(--color-bark);
+  border-color: var(--color-bark);
+  color: var(--color-white);
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--color-bark-dark);
+}
+
+.mode-button[aria-pressed="true"] .mode-button__check {
+  display: inline-grid;
+}
+
+.mode-button:disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mode-button:disabled:not([aria-pressed="true"]) {
+  background: var(--color-soil-sand);
+  border-color: var(--color-spore-grey);
+  box-shadow: none;
+  color: var(--color-chocolate);
+}
+
+.mode-choice__lock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin: var(--space-l) 0 0;
+  padding: var(--space-m) var(--space-l);
+  background: var(--color-sage-mist);
+  border-radius: var(--radius-input);
+  font-weight: var(--fw-medium);
+}
+
+.mode-prompt {
+  margin: var(--space-l) 0 0;
+  font-weight: var(--fw-medium);
+}
+
+/* ---------- 11.2 Tour progress ---------- */
+.tour-progress {
+  /* Sticky, so the learner always sees how far they are along the stations */
+  position: sticky;
+  top: calc(var(--navbar-space, var(--navbar-height)) + var(--space-m));
+  z-index: 2;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-l);
+  background: var(--color-white);
+  border: var(--border-thin) solid var(--color-sage);
+  border-radius: var(--radius-card, 16px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Station list: only beside the stations (≥ 992px); on small screens the bar stays compact */
+.tour-progress__list {
+  display: none;
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-progress__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m) 0;
+  min-height: 2.75rem;
+  color: var(--color-bark);
+  text-decoration: none;
+  font-weight: var(--fw-medium);
+}
+
+.tour-progress__link:hover {
+  text-decoration: underline;
+}
+
+.tour-progress__mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: var(--border-thin) solid var(--color-cocoa);
+  background: var(--color-white);
+  font-weight: var(--fw-bold);
+}
+
+.tour-progress__item[data-done="true"] .tour-progress__mark {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-white);
+}
+
+/* Large text on a small screen: a sticky panel would cover too much of the page */
+@media (max-width: 991.98px) {
+  html[data-text-size] .tour-progress {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (min-width: 992px) {
+  /* Stations get almost the full width; a slim rail (56px) on the left, sticky */
+  #tour-content:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+
+  #tour-content > * {
+    grid-column: 1;
+  }
+
+  #tour-content > .tour-progress {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-bottom: 0;
+    padding: var(--space-m) 0;
+    top: calc(var(--navbar-space, var(--navbar-height)) + var(--space-xl));
+    border-radius: var(--radius-pill);
+  }
+
+  /* Count and bar stay for screen readers; the rail shows the circles only */
+  .tour-progress__text,
+  .tour-progress .progress {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    margin: 0;
+  }
+
+  .tour-progress__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-l);
+    margin: 0;
+  }
+
+  .tour-progress__item {
+    position: relative;
+  }
+
+  /* Line that connects the circles */
+  .tour-progress__item + .tour-progress__item::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 2px;
+    height: var(--space-l);
+    background: var(--color-sage);
+    transform: translateX(-50%);
+  }
+
+  .tour-progress__link {
+    position: relative;
+    justify-content: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+  }
+
+  .tour-progress__mark {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* The station name appears beside the circle on hover / keyboard focus,
+     toward the stations; it stays in the DOM, so screen readers always hear it */
+  .tour-progress__name {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 10px);
+    padding: var(--space-s) var(--space-m);
+    border-radius: 8px;
+    background: var(--color-chocolate);
+    color: var(--color-white);
+    font-size: var(--fs-caption);
+    white-space: nowrap;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .tour-progress__link:hover,
+  .tour-progress__link:focus-visible {
+    text-decoration: none;
+  }
+
+  .tour-progress__link:hover .tour-progress__name,
+  .tour-progress__link:focus-visible .tour-progress__name {
+    opacity: 1;
+  }
+}
+
+.tour-progress__text {
+  margin-bottom: var(--space-m);
+  font-weight: var(--fw-bold);
+}
+
+.tour-complete {
+  margin-top: var(--space-xl);
+}
+
+/* ---------- 11.3 Station card (the card itself is shared with .mode-choice) ---------- */
+
+.station:last-of-type {
+  margin-bottom: 0;
+}
+
+.station__number {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-bottom: var(--space-m);
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--radius-pill);
+  background: var(--color-sage-mist);
+  color: var(--color-forest);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-caption);
+}
+
+.station__number[data-done="true"]::after {
+  content: " · ✓ הושלמה";
+}
+
+.station__title {
+  margin-bottom: var(--space-l);
+}
+
+.station__intro p {
+  font-size: var(--fs-body-l);
+}
+
+.station__subtitle {
+  font-size: var(--fs-h4);
+  margin-bottom: var(--space-m);
+}
+
+/* "Where are we?" opening card on the farm route */
+.station__where {
+  margin-bottom: var(--space-xl);
+  padding: var(--space-xl);
+  background: var(--color-lilac-mist);
+  border-radius: var(--radius-card);
+}
+
+.station__where p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 11.4 Simulation stage ---------- */
+.sim {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: var(--space-l);
+}
+
+.sim__stage {
+  position: relative;
+  margin: 0;
+  border: var(--border-strong);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-chocolate);
+}
+
+.sim__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m) var(--space-l);
+}
+
+.sim__actions .btn {
+  flex: 1 1 14rem;
+}
+
+/* Pressed simulation buttons (lit bag, chosen harvest) */
+.sim__actions .btn-candy[aria-pressed="true"] {
+  --candy-bg: var(--color-bark);
+  --candy-bg-hover: var(--color-bark-hover);
+  --candy-color: var(--color-white);
+  --candy-shadow: var(--color-bark-dark);
+  --candy-border: var(--color-bark);
+}
+
+.sim__hint {
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+}
+
+/* Station 1: flashlight + magnifier lens */
+.lens-stage {
+  touch-action: pan-y; /* Vertical swipe still scrolls the page on phones */
+  cursor: crosshair;
+}
+
+.lens-handle {
+  position: absolute;
+  z-index: 2;
+  width: 24%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.lens-handle.is-dragging {
+  cursor: grabbing;
+}
+
+/* Digital thermometer readout next to the shelf */
+.thermo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin: 0;
+  padding: var(--space-m) var(--space-l);
+  background: var(--color-chocolate);
+  color: var(--color-white);
+  border-radius: var(--radius-input);
+  font-weight: var(--fw-bold);
+}
+
+.thermo__value {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-h3);
+  color: var(--color-gold);
+}
+
+.svg-thermo-text {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.svg-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+/* Station 2: mist, mirror, tap, spore print */
+.mist-drop {
+  transform-box: fill-box;
+  animation: mist-float 6s ease-in-out infinite;
+}
+
+.mist-drop:nth-child(2n) { animation-delay: -2s; animation-duration: 7s; }
+.mist-drop:nth-child(3n) { animation-delay: -4s; animation-duration: 8s; }
+
+.sim-mirror,
+.sim-print,
+.sim-spore-zoom,
+.sim-spores {
+  opacity: 0;
+  transition: opacity var(--duration-reveal) ease;
+}
+
+.is-mirror .sim-mirror,
+.is-tapped .sim-print,
+.is-tapped .sim-spore-zoom {
+  opacity: 1;
+}
+
+/* After tapping, the close-up shows the spores on the paper instead of the gills */
+.is-tapped .sim-mirror {
+  opacity: 0;
+}
+
+.sim-cap {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.is-tapping .sim-cap {
+  animation: cap-shake 0.5s ease-in-out 2;
+}
+
+.is-tapping .sim-spores {
+  opacity: 1;
+}
+
+.is-tapping .sim-spore {
+  transform-box: fill-box;
+  animation: spore-fall 1.4s ease-in forwards;
+}
+
+.sim-spore:nth-child(2n) { animation-delay: 0.15s; }
+.sim-spore:nth-child(3n) { animation-delay: 0.3s; }
+
+/* Station 3: harvest */
+.sim-cluster {
+  transform-box: view-box;
+  transform-origin: 125px 132px; /* The base of the cluster, at the bag opening */
+  transition: transform 900ms var(--ease-out);
+}
+
+.sim-torn,
+.sim-hole,
+.sim-glow {
+  opacity: 0;
+  transition: opacity var(--duration-reveal) ease;
+}
+
+.is-pulled .sim-cluster {
+  transform: translate(0, -26px);
+}
+
+.is-pulled .sim-torn,
+.is-pulled .sim-hole {
+  opacity: 1;
+}
+
+.is-twisted .sim-cluster {
+  transform: translate(246px, 76px) rotate(8deg);
+  animation: harvest-twist 2.8s var(--ease-out) both;
+}
+
+/* Restored after a refresh: already in the basket, no replay */
+.is-twisted.is-instant .sim-cluster {
+  animation: none;
+}
+
+@keyframes harvest-twist {
+  0%   { transform: none; }
+  10%  { transform: rotate(-12deg); }   /* Gentle twist at the base… */
+  20%  { transform: rotate(10deg); }
+  30%  { transform: rotate(-8deg); }
+  40%  { transform: rotate(5deg); }
+  50%  { transform: translate(0, -14px) rotate(0deg); } /* …the fruit body comes off cleanly */
+  58%  { transform: translate(0, -20px) rotate(-2deg); }
+  80%  { transform: translate(150px, -40px) rotate(6deg); } /* Carried over to the basket */
+  100% { transform: translate(246px, 76px) rotate(8deg); }
+}
+
+.is-twisted .sim-glow {
+  opacity: 1;
+  transition-delay: 1.4s; /* Glows once the cluster has left the bag */
+}
+
+/* ---------- 11.5 Farm route: steps with photo placeholders ---------- */
+.farm-steps {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: farm-step;
+}
+
+.farm-step {
+  display: grid;
+  gap: var(--space-l);
+  padding: var(--space-l);
+  background: var(--color-stem-cream);
+  border-radius: var(--radius-card);
+}
+
+.farm-step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin-bottom: var(--space-m);
+  font-size: var(--fs-h4);
+}
+
+.farm-step__num {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-forest);
+  color: var(--color-white);
+  font-size: var(--fs-body);
+  line-height: 1;
+}
+
+.farm-step__text p {
+  margin-bottom: 0;
+}
+
+/* Placeholder until the real photos / GIFs arrive */
+/* Photos and short clips (GIF) of the farm stations */
+.farm-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-stem-cream);
+  border: var(--border-thin) solid var(--color-cocoa);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Pause / play for a looping clip (WCAG 2.2.2); a still frame is shown while paused */
+.gif-toggle {
+  position: absolute;
+  bottom: var(--space-m);
+  inset-inline-start: var(--space-m);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--tap-min);
+  padding: var(--space-s) var(--space-l);
+  background: var(--color-white);
+  color: var(--color-chocolate);
+  border: var(--border-thin) solid var(--color-chocolate);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  box-shadow: 0 3px 0 rgba(58, 35, 24, 0.25);
+}
+
+.gif-toggle:hover {
+  background: var(--color-stem-cream);
+}
+
+.gif-toggle__icon--play,
+.gif-toggle[aria-pressed="true"] .gif-toggle__icon--pause {
+  display: none;
+}
+
+.gif-toggle[aria-pressed="true"] .gif-toggle__icon--play {
+  display: inline-block;
+}
+
+/* Narrow screens: a round icon button, so it covers less of the clip
+   (its name stays available to screen readers) */
+@media (max-width: 575.98px) {
+  .gif-toggle {
+    justify-content: center;
+    width: var(--tap-min);
+    padding: 0;
+  }
+
+  .gif-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.station__finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m) var(--space-l);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-xl);
+  border-top: var(--border-thin) dashed var(--color-spore-grey);
+}
+
+.station__finish p {
+  margin: 0;
+  flex: 1 1 16rem;
+  font-weight: var(--fw-medium);
+}
+
+.done-toggle[aria-pressed="true"] {
+  --candy-bg: var(--color-forest);
+  --candy-bg-hover: #4A7A45;
+  --candy-bg-active: #2F5530;
+  --candy-shadow: #2F5530;
+}
+
+
+/* ==========================================================================
+   12. Section: quiz
+   ========================================================================== */
+.quiz-mini-art {
+  display: block;
+  width: 100%;
+  max-width: 16.25rem;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: var(--border-thin) solid var(--color-cocoa);
+  margin-bottom: var(--space-l);
+}
+
+.quiz-question__title {
+  font-size: var(--fs-h3);
+}
+
+.quiz-details {
+  margin-bottom: var(--space-xl);
+}
+
+.quiz-mode-prompt {
+  margin: 0 0 var(--space-l);
+  padding: var(--space-l);
+  background: var(--color-lilac-mist);
+  border-radius: var(--radius-card);
+  font-weight: var(--fw-medium);
+}
+
+.option-list {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  margin: 0;
+  min-height: 4rem;
+  padding: var(--space-l);
+  background: var(--color-white);
+  border: var(--border-thin) solid var(--color-cocoa);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.option-card .form-check-input {
+  float: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+.option-card .form-check-label {
+  cursor: pointer;
+}
+
+/* Make the whole card clickable through the label */
+.option-card .form-check-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.option-card:hover {
+  background: var(--color-stem-cream);
+}
+
+.option-card:has(.form-check-input:checked) {
+  border-width: var(--border-width);
+  border-color: var(--color-bark);
+  background: var(--color-stem-cream);
+}
+
+/* Graded answers – green and (error) red are reserved for checking results */
+.option-card.is-correct:has(.form-check-input:checked) {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.option-card.is-wrong:has(.form-check-input:checked) {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+.option-card.is-correct .form-check-input:checked {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.option-card.is-wrong .form-check-input:checked {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.option-card.is-correct .form-check-label::before,
+.option-card.is-wrong .form-check-label::before {
+  font-weight: var(--fw-bold);
+  margin-inline-end: var(--space-s);
+}
+
+.option-card.is-correct .form-check-label::before { content: "✓"; color: var(--color-success); }
+.option-card.is-wrong .form-check-label::before { content: "✕"; color: var(--color-error); }
+
+/* Word bank sentences */
+.word-sentences {
+  display: grid;
+  gap: var(--space-l);
+  margin: 0 0 var(--space-xl);
+  padding-inline-start: var(--space-xl);
+}
+
+.word-sentences li {
+  font-size: var(--fs-body-l);
+  line-height: 2.4;
+}
+
+.word-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  min-width: 7.5em;
+  min-height: var(--tap-min);
+  margin-inline: var(--space-s);
+  padding: 0 var(--space-l);
+  vertical-align: middle;
+  background: var(--color-stem-cream);
+  color: var(--color-chocolate);
+  border: var(--border-width) dashed var(--color-cocoa);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+  line-height: 1.5;
+}
+
+.word-slot .word-slot__text:empty::before {
+  content: "?";
+  color: var(--color-cocoa);
+}
+
+/* The active blank: the next word from the bank goes here */
+.word-slot[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--color-bark);
+  background: var(--color-white);
+  box-shadow: 0 0 0 3px var(--color-gold);
+}
+
+.word-slot.is-filled {
+  border-style: solid;
+  background: var(--color-gold);
+  border-color: var(--color-chocolate);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+/* While a word is being dragged, empty blanks invite a drop */
+.is-drag-active .word-slot:not(.is-filled) {
+  background: var(--color-partial-bg);
+}
+
+.word-slot.is-drop-target,
+.word-bank.is-drop-target {
+  border-style: solid;
+  border-color: var(--color-chocolate);
+  background: var(--color-partial-bg);
+  box-shadow: 0 0 0 3px var(--color-gold);
+}
+
+/* Correct: green and locked */
+.word-slot.is-correct {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-white);
+  cursor: default;
+}
+
+.word-slot.is-correct::after {
+  content: "✓ ";
+}
+
+/* Wrong (partial): gently marked */
+.word-slot.is-wrong {
+  background: var(--color-error-bg);
+  border-color: var(--color-dusty-rose);
+  border-style: dashed;
+  color: var(--color-chocolate);
+}
+
+.word-slot.is-wrong::after {
+  content: "↻";
+  color: var(--color-error);
+}
+
+.word-slot.is-invalid {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+.word-bank {
+  padding: var(--space-l);
+  background: var(--color-stem-cream);
+  border: var(--border-thin) dashed var(--color-cocoa);
+  border-radius: var(--radius-card);
+}
+
+.word-bank__title {
+  margin: 0 0 var(--space-l);
+  font-weight: var(--fw-bold);
+}
+
+.word-chip {
+  --btn-min-height: var(--tap-min);
+  --btn-padding-x: var(--space-l);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.word-chip.is-dragging {
+  opacity: 0.45;
+}
+
+/* Floating copy of the word that follows the pointer while dragging */
+.drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  padding: var(--space-m) var(--space-xl);
+  background: var(--color-gold);
+  color: var(--color-chocolate);
+  border: var(--border-width) solid var(--color-chocolate);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 0 var(--color-gold-dark);
+}
+
+/* A word already placed in a sentence */
+.word-chip[aria-disabled="true"] {
+  --candy-bg: var(--color-white);
+  --candy-bg-hover: var(--color-white);
+  --candy-bg-active: var(--color-white);
+  --candy-shadow: transparent;
+  --candy-border: var(--color-spore-grey);
+  --candy-color: var(--color-chocolate);
+  border-style: dashed;
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+}
+
+/* Phones: compact words side by side, and the bank stays pinned above the bottom
+   bar while the sentences scroll, so every blank is a short drag away.
+   Every word and blank keeps the 44px touch target. */
+@media (max-width: 767.98px) {
+  .word-bank {
+    position: sticky;
+    bottom: calc(var(--bottom-bar-space, calc(var(--bottom-bar-height) + env(safe-area-inset-bottom, 0px))) + var(--space-s));
+    z-index: 3;
+    padding: var(--space-m) var(--space-m) var(--space-m);
+    box-shadow: 0 -4px 12px rgba(59, 36, 26, 0.12);
+  }
+
+  .word-bank__title {
+    margin-bottom: var(--space-s);
+    font-size: var(--fs-caption);
+  }
+
+  .word-bank .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin: 0;
+  }
+
+  .word-bank .row > * {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .word-chip {
+    --btn-padding-x: var(--space-m);
+    --bs-btn-padding-y: 0.25rem;
+    --bs-btn-font-size: var(--fs-body);
+    width: auto !important;
+    box-shadow: 0 3px 0 var(--candy-shadow);
+  }
+
+  .word-slot {
+    min-width: 5.5em;
+    padding: 0 var(--space-m);
+  }
+
+  /* Bigger text: the words in the bank grow too, but stay small enough for the
+     whole bank to fit in about two rows above the bottom bar */
+  html[data-text-size] .word-chip {
+    --btn-min-height: 2.75em;
+    --bs-btn-font-size: min(var(--fs-body), 5vw);
+    --btn-padding-x: 0.5em;
+    --bs-btn-padding-y: 0.2em;
+    font-size: min(var(--fs-body), 5vw);
+  }
+
+  html[data-text-size] .word-bank__title {
+    font-size: min(var(--fs-caption), 4.5vw);
+  }
+
+  html[data-text-size] .word-bank {
+    padding: var(--space-s) var(--space-s);
+  }
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l);
+}
+
+.submit-status {
+  margin: var(--space-m) 0 0;
+  font-size: var(--fs-body);
+  color: var(--color-chocolate);
+}
+
+.submit-status.is-success {
+  color: var(--color-success);
+  font-weight: var(--fw-bold);
+}
+
+.submit-status.is-error {
+  color: var(--color-error);
+  font-weight: var(--fw-bold);
+}
+
+/* Summary card after submit */
+.quiz-result {
+  margin-top: var(--space-xl);
+}
+
+.quiz-result:empty {
+  display: none;
+}
+
+.quiz-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-l);
+  padding: var(--space-xl);
+  background: var(--color-partial-bg);
+  border: var(--border-width) solid var(--color-gold-dark);
+  border-radius: var(--radius-section);
+}
+
+.quiz-summary:focus {
+  outline: none;
+}
+
+.quiz-summary__body {
+  flex: 1 1 260px;
+}
+
+.quiz-summary__title {
+  margin-bottom: var(--space-m);
+}
+
+.quiz-summary__list {
+  margin: 0 0 var(--space-l);
+  padding-inline-start: var(--space-xl);
+}
+
+.quiz-summary__score {
+  font-size: var(--fs-body-l);
+  font-weight: var(--fw-bold);
+}
+
+/* After a submit in the LMS: pass / fail, saved message, link to the wall */
+.quiz-summary__pass {
+  display: inline-block;
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+}
+
+.quiz-summary__pass[data-passed="true"] {
+  background: var(--color-sage-mist);
+  color: var(--color-forest);
+}
+
+.quiz-summary__pass[data-passed="false"] {
+  background: var(--color-white);
+  color: var(--color-chocolate);
+}
+
+.quiz-summary__saved {
+  margin-bottom: var(--space-l);
+}
+
+
+
+/* ==========================================================================
+   13. Section: discovery wall (Padlet)
+   ========================================================================== */
+.wall-instruction {
+  margin-bottom: var(--space-xl);
+}
+
+.padlet-frame {
+  padding: var(--space-m);
+  background: var(--color-white);
+  border: var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+iframe.padlet-embed {
+  display: block;
+  height: 38rem;
+  max-height: 80vh;
+  min-height: 26.25rem;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--color-stem-cream);
+}
+
+.wall-fallback {
+  margin-top: var(--space-xl);
+}
+
+
+/* ==========================================================================
+   14. Animations
+   ========================================================================== */
+@keyframes mushroom-grow {
+  0% { transform: scaleY(0.15) scaleX(0.6); opacity: 0; }
+  60% { transform: scaleY(1.08) scaleX(0.96); opacity: 1; }
+  100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+}
+
+@keyframes mushroom-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+@keyframes hotspot-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes spore-drift {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(-28px, 70px); opacity: 0; }
+}
+
+@keyframes mist-float {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(-10px, 14px); opacity: 0.9; }
+}
+
+@keyframes cap-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes spore-fall {
+  0% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(-6px, 72px); opacity: 0; }
+}
+
+
+/* ==========================================================================
+   15. Responsive breakpoints (mobile-first)
+   Mobile 360–767: 4 columns, 16px gutter · Tablet 768–1199: 8 columns, 24px
+   gutter · Desktop 1200+: 12 columns, 24px gutter, max 1200px.
+   ========================================================================== */
+
+/* Small ≥ 576px */
+@media (min-width: 576px) {
+  .mode-choice__options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Tablet ≥ 768px */
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 2.25rem;   /* 36px */
+    --gutter-page: 32px;
+    --btn-min-height: 3.5rem;
+    --fs-button: 1.25rem;
+    --bottom-bar-height: 0px;
+  }
+
+  .hero__cta {
+    width: auto;
+  }
+
+  .section-panel,
+  .mode-choice,
+  .station {
+    padding: var(--space-2xl);
+  }
+
+  .site-nav .nav-link .icon {
+    width: 3em;
+    height: 3em;
+  }
+
+  .farm-step {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: var(--space-xl);
+  }
+
+}
+
+/* Large ≥ 992px – horizontal navbar, simulation beside its controls */
+@media (min-width: 992px) {
+  :root {
+    --navbar-height: 100px;
+  }
+
+  .navbar-expand-lg .site-nav .nav-link {
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-card);
+    font-size: var(--fs-caption);
+  }
+
+  .navbar-expand-lg.site-navbar {
+    min-height: 6.25em;
+  }
+
+  .section {
+    padding-block: var(--space-4xl);
+  }
+
+  .hero {
+    padding-block: var(--space-3xl) var(--space-4xl);
+  }
+
+  .section-panel,
+  .station {
+    padding: var(--space-3xl);
+  }
+
+  .sim {
+    grid-template-columns: 7fr 5fr;
+    align-items: start;
+  }
+}
+
+/* Desktop ≥ 1200px */
+@media (min-width: 1200px) {
+  :root {
+    --fs-h1: 2.5rem;      /* 40px */
+    --fs-h2: 2rem;        /* 32px */
+    --fs-h3: 1.5rem;      /* 24px */
+    --fs-h4: 1.25rem;     /* 20px */
+    --fs-body-l: 1.25rem; /* 20px */
+    --fs-body: 1.125rem;  /* 18px */
+    --navbar-height: 120px;
+  }
+
+  .container {
+    max-width: var(--container-max);
+  }
+
+  .navbar-expand-lg .site-nav .nav-link {
+    font-size: var(--fs-body);
+  }
+
+  .navbar-expand-lg .site-nav .nav-link .icon {
+    width: 4em;
+    height: 4em;
+  }
+
+  .navbar-expand-lg.site-navbar {
+    min-height: 7.5em;
+  }
+}
+
+/* Short landscape phones: keep the bottom bar from eating the viewport */
+@media (max-width: 767.98px) and (max-height: 480px) {
+  :root {
+    --bottom-bar-height: 56px;
+  }
+
+  .bottom-bar {
+    --bottom-bar-height: 3.5em;
+  }
+
+  .bottom-bar__link .icon {
+    width: 1.5em;
+    height: 1.5em;
+  }
+}
+
+/* Compact navbar controls on narrow phones so everything fits on one row */
+@media (max-width: 575.98px) {
+  .site-navbar .container {
+    flex-wrap: wrap;
+    column-gap: var(--space-m);
+  }
+
+  .site-navbar .navbar-brand {
+    margin-inline-end: 0;
+  }
+
+  .motion-toggle {
+    padding: var(--space-s) var(--space-m);
+    line-height: 1.15;
+  }
+
+  .motion-toggle span {
+    max-width: 5.5em;
+    text-align: center;
+  }
+
+  .notice {
+    padding: var(--space-l);
+  }
+
+  .bottom-bar__link span {
+    font-size: 0.92em;
+  }
+}
+
+/* Very narrow phones: icon-only pause button (text stays available to screen readers) */
+@media (max-width: 399.98px) {
+  .motion-toggle {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .motion-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+
+/* ==========================================================================
+   16. Reduced motion, paused animations & forced colors
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* All final animation states equal the static default, so removing them is safe */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+.motion-paused {
+  scroll-behavior: auto;
+}
+
+/* Windows High Contrast / forced colors support */
+@media (forced-colors: active) {
+  .btn-candy,
+  .hotspot,
+  .word-slot,
+  .part-step,
+  .motion-toggle,
+  .mode-button,
+  .notice {
+    border: 2px solid ButtonText;
+  }
+
+  .hotspot[aria-expanded="true"],
+  .part-step[aria-pressed="true"],
+  .mode-button[aria-pressed="true"],
+  .word-slot[aria-pressed="true"],
+  .is-drop-target {
+    outline: 3px solid Highlight;
+  }
+}

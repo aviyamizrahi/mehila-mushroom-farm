@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="mehilaMushroomSCORM12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+    http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- Package metadata: SCORM 1.2 -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- Course structure: a single learning unit with the summary quiz -->
+  <organizations default="org_mehila">
+    <organization identifier="org_mehila">
+      <title>המחילה – חוות הפטריות</title>
+      <item identifier="item_mehila" identifierref="res_mehila" isvisible="true">
+        <title>מבנה הפטרייה – יחידת לימוד וחידון</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- Resources: every local file the SCO uses (Bootstrap and Google Fonts load from CDN) -->
+  <resources>
+    <resource identifier="res_mehila"
+              type="webcontent"
+              adlcp:scormType="sco"
+              href="index.html">
+      <!-- Page -->
+      <file href="index.html"/>
+      <!-- Styles -->
+      <file href="css/style.css"/>
+      <!-- Scripts: the SCORM wrapper must load before main.js -->
+      <file href="js/SCORM_API_wrapper.js"/>
+      <file href="js/main.js"/>
+      <!-- Assets -->
+      <file href="assets/favicon.svg"/>
+      <file href="assets/fonts/choco-regular.ttf"/>
+      <file href="assets/fonts/choco-bold.ttf"/>
+      <file href="assets/textures/gills.svg"/>
+      <file href="assets/textures/mycelium.svg"/>
+      <file href="assets/textures/cap-dots.svg"/>
+      <file href="assets/textures/soil-leaves.svg"/>
+      <file href="assets/images/station1-1.jpg"/>
+      <file href="assets/images/station1-2.jpg"/>
+      <file href="assets/images/station1-3.jpg"/>
+      <file href="assets/images/station2-1.jpg"/>
+      <file href="assets/images/station2-2.jpg"/>
+      <file href="assets/images/station2-3.gif"/>
+      <file href="assets/images/station2-3-still.jpg"/>
+      <file href="assets/images/station3-1.jpg"/>
+      <file href="assets/images/station3-2.gif"/>
+      <file href="assets/images/station3-2-still.jpg"/>
+    </resource>
+  </resources>
+
+</manifest>
